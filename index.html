@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Lucru în Moldova – Rabota.md (macheta)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+
+<style id="start-it-additions">
+/* Stiluri strict suplimentare: fisierul CSS original ramane nemodificat. */
+#start-it-extra {max-width:1000px;margin:36px auto;padding:0 14px;color:var(--tx)}
+#start-it-extra .start-intro {border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:28px;background:var(--soft)}
+#start-it-extra .start-intro h2 {margin:0 0 8px}
+#start-it-extra .start-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#start-it-extra .start-card {border:1px solid var(--bd);border-radius:14px;padding:18px;background:var(--bg);margin:0;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#start-it-extra .start-card:hover {transform:translateY(-3px);border-color:var(--pri);box-shadow:0 8px 22px rgba(42,91,234,.10)}
+#start-it-extra .start-card h3 {color:var(--pri);margin:0 0 8px;font-size:18px}
+#start-it-extra .start-card p {margin:6px 0}
+#start-it-extra .start-card ul {margin:7px 0;padding-left:20px;color:var(--mut)}
+#start-it-extra .start-level {display:inline-block;margin-top:6px;padding:4px 9px;border-radius:18px;background:var(--soft);font-size:13px}
+#start-it-extra .start-block {margin:32px 0}
+#start-it-extra .start-block h2 {margin:0 0 6px}
+#start-it-extra .start-note {color:var(--mut);font-size:14px;margin:8px 0 16px}
+#start-it-extra .start-study {background:var(--soft)}
+#start-it-extra a {color:var(--pri)}
+/* Micro-animatii la interactiuni, fara schimbarea geometriei elementelor existente. */
+button,a,.job,.logos,.st,.chip {transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease}
+button:hover,.logos:hover,.st:hover,.chip:hover {filter:brightness(1.04)}
+button:active,.st:active,.chip:active {transform:scale(.97)}
+button:focus-visible,a:focus-visible {outline:2px solid var(--pri);outline-offset:3px}
+#start-it-snow {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998;opacity:.55}
+@keyframes startFadeUp {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#start-it-extra .start-card {animation:startFadeUp .45s both}
+@media(max-width:700px){#start-it-extra .start-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#start-it-snow{display:none}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Tema si interactiuni suplimentare */
+#theme-toggle{border:1px solid var(--bd);border-radius:22px;padding:9px 14px;background:var(--soft);color:var(--tx);font-weight:650;white-space:nowrap}
+#theme-toggle:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 7px 16px rgba(42,91,234,.16)}
+button:hover,.st:hover,.chip:hover{transform:translateY(-3px)}
+button:active,.st:active,.chip:active{transform:translateY(-1px) scale(.96)}
+a.nl:hover{color:var(--pri);transform:translateY(-2px)}
+.job:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(30,55,100,.13)}
+#start-it-extra .start-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 14px 28px rgba(30,55,100,.15)}
+button.is-bouncing{animation:buttonPop .38s cubic-bezier(.2,.85,.25,1)}
+@keyframes buttonPop{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-7px) scale(1.045)}68%{transform:translateY(1px) scale(.985)}100%{transform:translateY(0) scale(1)}}
+.job,.st,.chip,.start-card{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .2s ease,background-color .25s ease}
+:root{transition:background-color .25s ease,color .25s ease}
+body{transition:background-color .25s ease,color .25s ease}
+@media(prefers-reduced-motion:reduce){button.is-bouncing{animation:none}}
+
+
+.reveal-on-scroll{opacity:.0;transform:translateY(16px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="promo"><span class="t" data-act="post" style="cursor:pointer">🎄 Publică un anunț VIP în decembrie și primești +15 zile cadou!</span>
+<button class="pill" id="mailBtn">✉ Mesaje<span class="badge" id="badge" hidden>0</span></button>
+<span id="auth"></span>
+<a class="ph" href="tel:+37369619917">📞 +373 696-19917</a><button class="pill" id="lang" data-act="lang">RU</button></div>
+
+<nav class="nav"><a class="logo" href="#home">RAB<i>MD</i>TA</a>
+<div class="dd"><button class="nl" data-dd="d1">Caut de lucru ⌄</button><div class="ddm" id="d1"><button data-act="all">Toate anunțurile</button><button data-act="chisinau">În Chișinău</button><button data-act="remote">La distanță</button><button data-act="noexp">Fără experiență</button><button data-act="saved">Joburi salvate</button></div></div>
+<a class="nl" href="#cv">Baza de CV</a>
+<div class="dd"><button class="nl" data-dd="d2">Pentru companii ⌄</button><div class="ddm" id="d2"><button data-act="post">Adaugă anunț</button><button data-act="cvs">Caută în baza de CV</button><button data-act="mine">Anunțurile mele</button></div></div>
+<button class="nl theme-toggle" id="theme-toggle" type="button" aria-label="Schimbă tema" title="Schimbă tema">🌙 Tema</button><span class="sp"></span><button class="nl b" data-act="mkcv">＋ Creează CV</button><button class="nl b" data-act="post">＋ Adaugă anunț</button><a class="nl" href="#start-it">Acasă</a><a class="nl" href="#start-joburi">Locuri de muncă</a><a class="nl" href="#start-studii">Continuă studiile</a><a class="nl" href="#start-contact">Contact</a></nav>
+
+<div class="stories" id="stories"></div>
+
+<h1>Lucru în Moldova</h1>
+<div class="sb"><span style="font-size:22px;color:var(--mut);padding-left:10px">🔍</span>
+<input id="q" placeholder="Indică jobul" aria-label="Căutare">
+<select id="type" aria-label="Tip"><option>Joburi</option><option>CV-uri</option></select>
+<select id="city" aria-label="Oraș"><option value="">Toată Moldova</option><option>Chișinău</option><option>Bălți</option><option>Cahul</option><option>Orhei</option><option>Remote</option></select>
+<button class="go" id="go">Caută</button></div>
+<div class="chips" id="chips">
+<button class="chip" data-f="ecom">Manager E-commerce</button><button class="chip" data-f="new">Doar noi</button><button class="chip" data-f="sal">de la 20 000 lei</button><button class="chip" data-f="exp">Lucru fără experiență</button><button class="chip" data-f="rem">La distanță</button></div>
+
+<div class="tabs" id="tabs"><button data-t="chi" data-c="Chișinău">🏢 În Chișinău</button><button data-t="rub" data-c="">☰ După rubrici</button><button data-t="com" data-c="">🏛 După companii</button><button data-t="ora" data-c="">📍 După orașe</button><button data-t="pro" data-c="">💼 După profesii</button></div>
+<div class="panel" id="panel">
+<div class="logos" data-q="Unifun" style="color:#2a8fd0;font-weight:300;font-size:26px">Unifun</div>
+<div class="logos" data-q="Travel"><span style="background:#7a1f3d;color:#fff;border-radius:50%;width:66px;height:66px;display:grid;place-items:center">travel</span></div>
+<div class="logos" data-q="Metro"><span style="background:#0a2d78;color:#ffd400;padding:12px 14px;font-size:24px;font-weight:900">METRO</span></div>
+<div class="logos" data-q="Skladovka" style="color:#1f6fc2;font-size:15px">Skladovka.md</div>
+<div class="logos" data-q="Rogob"><span style="background:#d6232a;color:#fff;padding:12px 8px;font-size:24px">ROGOB</span></div>
+<div class="logos" data-q="Grafit" style="font-style:italic;font-size:22px">GRAFIT</div>
+<div class="logos" data-q="Business" style="color:#555;font-weight:400;font-size:15px">business tickets</div>
+<div class="logos" data-q="Proimobil" style="color:#c0262d;font-size:14px">PROIMOBIL MD</div>
+<div class="logos" data-q="Moldografika"><span style="background:#1c2a55;color:#fff;padding:14px 20px;font-size:12px">MOLDOGRAFIKA</span></div>
+<div class="logos" data-q="Vladalina"><span style="background:#0c8a3c;color:#ffd400;padding:12px 8px;font-size:16px">VLADALINA</span></div>
+</div>
+
+<section class="sec"><h2>Locuri de muncă recomandate</h2><p class="cnt" id="count"></p><div id="jobs"></div><div style="text-align:center"><button class="btn g" id="more">Arată mai multe anunțuri</button></div></section>
+<section class="dp" id="detail" hidden></section><section class="dp" id="acct" hidden></section><section class="dp" id="cvp" hidden></section>
+
+<!-- Continut adaugat pentru cerintele START IT; continutul Rabota.md existent este pastrat. -->
+<div id="start-it-extra">
+  <section class="start-intro" id="start-it">
+    <h2>START IT – Primul pas în cariera IT</h2>
+    <p>Portal de orientare profesională pentru absolvenții programului de formare profesională „Operator pentru suportul tehnic al calculatoarelor”. Aici poți explora exemple de ocupații accesibile la început de carieră, competențele solicitate și direcții posibile de continuare a studiilor.</p>
+  </section>
+  <section class="start-block" id="start-joburi">
+    <h2>Oferte de angajare</h2>
+    <p class="start-note">Următoarele 10 oferte sunt exemple didactice fictive, create pentru exercițiu; nu reprezintă posturi vacante verificate.</p>
+    <div class="start-grid">
+      <article class="start-card"><h3>1. Operator suport tehnic IT</h3><p>Preia solicitările utilizatorilor, identifică probleme simple și oferă asistență de bază.</p><strong>Competențe:</strong><ul><li>Windows</li><li>Comunicare</li><li>Depanare de bază</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>2. Tehnician service calculatoare – junior</h3><p>Verifică componentele, identifică defecțiuni uzuale și pregătește echipamentele pentru reparație.</p><strong>Competențe:</strong><ul><li>Hardware PC</li><li>Instrumente de diagnostic</li><li>Atenție la detalii</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>3. Operator introducere și validare date</h3><p>Introduce, verifică și actualizează date în aplicații și registre electronice.</p><strong>Competențe:</strong><ul><li>Tastare</li><li>Excel</li><li>Acuratețe și confidențialitate</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>4. Help Desk / Service Desk – nivel 1</h3><p>Înregistrează tichete, clasifică solicitările și îndrumă utilizatorii pentru probleme uzuale.</p><strong>Competențe:</strong><ul><li>Comunicare</li><li>Ticketing</li><li>Sisteme de operare</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>5. Asistent instalare software</h3><p>Instalează și configurează aplicații, actualizează programe și documentează intervențiile.</p><strong>Competențe:</strong><ul><li>Windows</li><li>Instalare aplicații</li><li>Documentare</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>6. Asistent administrare rețea</h3><p>Ajută la verificarea conectivității, cablării și funcționării echipamentelor de rețea.</p><strong>Competențe:</strong><ul><li>Noțiuni TCP/IP</li><li>LAN</li><li>Routere și switch-uri</li></ul><span class="start-level">Experiență: Junior</span></article>
+      <article class="start-card"><h3>7. Operator monitorizare echipamente</h3><p>Urmărește starea echipamentelor și semnalează incidentele personalului responsabil.</p><strong>Competențe:</strong><ul><li>Atenție</li><li>Utilizarea aplicațiilor</li><li>Raportare</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>8. Asistent mentenanță echipamente periferice</h3><p>Verifică imprimante și scanere, instalează drivere și testează funcționarea perifericelor.</p><strong>Competențe:</strong><ul><li>Periferice</li><li>Drivere</li><li>Diagnosticare</li></ul><span class="start-level">Experiență: Începător</span></article>
+      <article class="start-card"><h3>9. Asistent administrare conținut web</h3><p>Actualizează informații, imagini și documente pe pagini web folosind un sistem de administrare.</p><strong>Competențe:</strong><ul><li>HTML de bază</li><li>Editare imagini</li><li>Redactare</li></ul><span class="start-level">Experiență: Junior</span></article>
+      <article class="start-card"><h3>10. Asistent tehnic într-un laborator IT</h3><p>Pregătește calculatoare, verifică funcționarea și oferă suport tehnic utilizatorilor laboratorului.</p><strong>Competențe:</strong><ul><li>Hardware și software</li><li>Organizare</li><li>Comunicare</li></ul><span class="start-level">Experiență: Începător</span></article>
+    </div>
+  </section>
+  <section class="start-block" id="start-studii">
+    <h2>Continuă studiile</h2>
+    <p class="start-note">Opțiuni de explorat, nu garanții de admitere. Condițiile, durata și oferta actuală trebuie verificate la instituțiile de învățământ.</p>
+    <div class="start-grid">
+      <article class="start-card start-study"><h3>Dezvoltarea aplicațiilor web</h3><p>Aprofundarea HTML, CSS, JavaScript și a tehnologiilor pentru realizarea site-urilor și aplicațiilor web.</p><strong>Direcție:</strong> dezvoltare web / front-end.</article>
+      <article class="start-card start-study"><h3>Programarea și testarea produselor program</h3><p>Continuarea pregătirii în programare, verificarea funcționării aplicațiilor și identificarea erorilor.</p><strong>Direcție:</strong> programare / testare software.</article>
+      <article class="start-card start-study"><h3>Rețele de calculatoare</h3><p>Studierea infrastructurii de rețea, configurării echipamentelor și administrării serviciilor de rețea.</p><strong>Direcție:</strong> tehnician rețele / administrare IT.</article>
+      <article class="start-card start-study"><h3>Cursuri de specializare IT</h3><p>Cursuri de inițiere sau perfecționare în administrarea sistemelor, suport tehnic, rețelistică, securitate digitală ori baze de date.</p><strong>Direcție:</strong> dezvoltare continuă și certificări.</article>
+      <article class="start-card start-study"><h3>Studii postsecundare în domenii conexe</h3><p>Explorarea programelor profesionale din domeniul tehnologiilor informației, în funcție de condițiile de admitere.</p><strong>Direcție:</strong> calificare profesională suplimentară.</article>
+    </div>
+    <p class="start-note">Denumirile programelor și condițiile de admitere se pot actualiza. Consultă <a href="https://ceiti.md/programe/" target="_blank" rel="noopener noreferrer">programele oficiale CEITI</a>, <a href="https://ceiti.md/meseria-conexa-it/" target="_blank" rel="noopener noreferrer">meseria conexă IT</a> și <a href="https://web.ceiti.md/" target="_blank" rel="noopener noreferrer">resursa didactică Dezvoltare Web</a>.</p>
+  </section>
+  <div id="start-contact" class="start-note">START IT – Primul pas în cariera IT · Autor: __________________ · Anul / grupa: __________________</div>
+</div>
+
+<footer>© Macheta Rabota.md – proiect de test. Emailurile sunt simulate.<br><button class="btn g" data-act="top">↑ Sus</button></footer>
+
+<div class="modal" id="apply"><div class="box"><h3 id="aT">Aplică</h3><div class="co" id="aC"></div>
+<label for="n">Numele tău</label><input id="n" autocomplete="name">
+<label for="e">Emailul tău</label><input id="e" type="email" autocomplete="email">
+<label for="cv">CV (fișier)</label><input id="cv" type="file" accept=".pdf,.doc,.docx">
+<label for="msg">Scrisoare de intenție</label><textarea id="msg" rows="3"></textarea>
+<div class="err" id="err"></div>
+<div class="acts"><button class="btn p" id="send">Trimite CV-ul</button><button class="btn g" data-close>Anulează</button></div></div></div>
+<div class="modal" id="inbox"><div class="box"><h3>Mesaje</h3><div class="co" id="inEm"></div><div id="mails"></div>
+<div class="acts"><button class="btn g" id="clr">Golește căsuța</button><button class="btn g" data-close>Închide</button></div></div></div>
+<div class="modal" id="authm"><div class="box"><h3 id="amT"></h3><div class="co" id="amS"></div>
+<label for="aNm" class="rg">Numele tău</label><input id="aNm" class="rg" autocomplete="name">
+<label for="aEm">Email</label><input id="aEm" type="email" autocomplete="email">
+<label for="aPw">Parola</label><input id="aPw" type="password" autocomplete="current-password">
+<label for="aPw2" class="rg">Repetă parola</label><input id="aPw2" type="password" class="rg" autocomplete="new-password">
+<div class="err" id="aerr"></div>
+<div class="acts"><button class="btn p" id="asub"></button><button class="btn g" id="aswap"></button><button class="btn g" data-close>Închide</button></div></div></div>
+<div class="modal" id="fm"><div class="box"><h3 id="fT"></h3><div id="fN"></div><div id="fB"></div><div class="err" id="fE"></div>
+<div class="acts"><button class="btn p" id="fOk"></button><button class="btn g" data-close>Anulează</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const J=[
+{id:1,t:"Frontend Developer (React)",co:"Endava Moldova",c:"IT",city:"Chișinău",s:"Normă întreagă",min:32000,max:48000,col:"#2a5bea",new:1,
+ resp:["Dezvoltarea interfețelor în React","Code review, lucru în Scrum","Optimizarea performanței"],req:["2+ ani React/TypeScript","Engleză B2","Git, REST API"],cond:["Program flexibil","Asigurare medicală","28 zile concediu","Buget de training"]},
+{id:2,t:"Manager E-commerce",co:"Darwin Electronics",c:"Vânzări",city:"Chișinău",s:"Normă întreagă",min:20000,max:28000,col:"#e11d48",new:1,ecom:1,
+ resp:["Gestionarea magazinului online","Campanii de marketing și promoții","Analiza vânzărilor și a stocurilor"],req:["Experiență 2 ani în e-commerce","Excel, Google Analytics","Rusă și română"],cond:["Bonus trimestrial","Contract conform Codului Muncii","Grafic 5/2","Reducere la produse"]},
+{id:3,t:"Lucrător la producere",co:"Foodberry",c:"Producție",city:"Chișinău",s:"Normă întreagă",min:20000,max:25000,col:"#7c3aed",exp:1,
+ resp:["Fasonarea și ambalarea produselor","Respectarea normelor sanitare","Lucru în echipă pe linie"],req:["Fără experiență – instruim noi","Carte sanitară","Seriozitate"],cond:["Masă gratuită","Transport corporativ","Salariu 2 ori pe lună","Concediu plătit"]},
+{id:4,t:"Curier cu mașină personală",co:"Glovo Moldova",c:"Transport",city:"Chișinău",s:"Normă parțială",min:15000,max:22000,col:"#f59e0b",exp:1,
+ resp:["Livrarea comenzilor","Respectarea termenelor","Comunicare cu clienții"],req:["Mașină proprie","Permis categoria B","Smartphone"],cond:["Compensare combustibil","Grafic liber","Plata săptămânală","Bonusuri pentru comenzi"]},
+{id:5,t:"Operator Call Center",co:"Orange Moldova",c:"Vânzări",city:"Remote",s:"La distanță",min:11000,max:15000,col:"#ff7a00",rem:1,exp:1,
+ resp:["Preluarea apelurilor","Soluționarea cererilor în CRM","Oferirea serviciilor adiționale"],req:["Rusă și română fluent","Internet stabil","Rezistență la stres"],cond:["Lucru de acasă","Training plătit","Bonusuri lunare","2 schimburi"]},
+{id:6,t:"Contabil-șef",co:"Proimobil MD",c:"Contabilitate",city:"Bălți",s:"Normă întreagă",min:22000,max:30000,col:"#0d9488",
+ resp:["Evidența contabilă și raportarea","Declarații IFPS","Coordonarea a 3 persoane"],req:["Studii economice","5 ani experiență","1C"],cond:["Salariu stabil","Concediu 28 zile","Tichete de masă","Birou central"]}
+];
+const $=s=>document.querySelector(s),fl=new Set(),fm=n=>n.toLocaleString("ro-RO"),mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cur,LIM=12,TOT=0,lang=store.get("rb_lang","ro"),users=store.get("rb_users",{}),sess=store.get("rb_sess",null);
+if(sess&&!users[sess])sess=null;
+const U=()=>sess?users[sess]:null,ap={has:id=>!!U()&&U().apps.some(a=>a.id==id)},fav=id=>!!U()&&U().saved.includes(id);
+function render(){
+ const q=$("#q").value.toLowerCase(),city=$("#city").value,tcb=document.querySelector("#tabs .on"),tc=tcb?tcb.dataset.c:"";
+ const r=J.filter(j=>(!q||(j.t+j.co+j.c).toLowerCase().includes(q))&&(!city||j.city===city)&&(!tc||j.city===tc||!!city)
+  &&(!fl.has("ecom")||j.ecom)&&(!fl.has("new")||j.new)&&(!fl.has("sal")||j.max>=20000)&&(!fl.has("exp")||j.exp)&&(!fl.has("rem")||j.rem));
+ $("#count").textContent=r.length+" anunțuri găsite";TOT=r.length;r.length=Math.min(r.length,LIM);
+ $("#jobs").innerHTML=r.map(j=>`<article class="job" id="j${j.id}"><div class="row"><div class="ava" style="background:${j.col}">${j.co[0]}</div>
+ <div class="info"><h3><a href="#job-${j.id}" style="color:inherit;text-decoration:none">${j.t}</a></h3><div class="co">${j.co}</div><span class="tag">${j.city}</span><span class="tag">${j.s}</span><span class="tag">${j.c}</span></div>
+ <div class="sal">${fm(j.min)} – ${fm(j.max)} lei<small>pe lună</small></div></div>
+ <div class="det"><div><h4>Obligații</h4><ul>${j.resp.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div><h4>Cerințe</h4><ul>${j.req.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <div><h4>Condiții și drepturi</h4><ul>${j.cond.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+ <div class="acts"><a class="btn g" href="#job-${j.id}" style="text-decoration:none">Vezi anunțul</a>${ap.has(j.id)?'<span class="ap">✓ CV trimis</span>':`<button class="btn p" data-app="${j.id}">Aplică cu CV</button>`}<button class="btn g" data-fav="${j.id}" aria-label="Salvează">${fav(j.id)?"♥":"♡"}</button></div></article>`).join("")||'<p class="co">Niciun anunț. Schimbă filtrele.</p>';
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",3500)}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.toast)toast(t.dataset.toast);
+ if(t.dataset.tog){const el=$("#j"+t.dataset.tog);el.classList.toggle("open");t.textContent=el.classList.contains("open")?"Ascunde":"Detalii"}
+ if(t.dataset.app){if(!U()){openAuth("login","Autentifică-te ca să aplici la anunț.");return}cur=J.find(j=>j.id==t.dataset.app);$("#aT").textContent="Aplică: "+cur.t;$("#aC").textContent=cur.co;$("#err").textContent="";$("#n").value=U().name;$("#e").value=U().email;$("#apply").classList.add("on")}
+ if(t.hasAttribute("data-close")||t.classList.contains("modal"))document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));
+ if(t.classList.contains("chip")){const f=t.dataset.f;fl.has(f)?fl.delete(f):fl.add(f);t.classList.toggle("on");render()}
+ if(t.closest("#tabs")&&t.tagName=="BUTTON")tabClick(t);
+ if(t.closest(".logos")){const l=t.closest(".logos");if(l.dataset.city){$("#city").value=l.dataset.city;$("#q").value=""}else $("#q").value=l.dataset.q||"";$("#type").value="Joburi";go()}
+});
+
+const refresh=()=>{if(!isSub())render();else if(location.hash=="#cv")route(false)};
+$("#go").onclick=()=>go();$("#q").oninput=refresh;$("#q").onkeydown=e=>{if(e.key=="Enter")go()};$("#city").onchange=refresh;$("#type").onchange=()=>go();
+const COL=["#2a5bea","#e11d48","#7c3aed","#f59e0b","#0d9488","#475569","#16a34a","#ff7a00"];
+const CONDS={IT:"Program flexibil;Asigurare medicală privată;Buget de training;Echipament oferit",Vânzări:"Bonus din vânzări;Reducere la produse;Training la angajare;Grafic 2/2",HoReCa:"Masă gratuită;Uniformă oferită;Bacșiș;Grafic flexibil",Transport:"Plăți la timp;Compensare combustibil;Asigurare;Bonus pentru siguranță",Contabilitate:"Salariu stabil;Tichete de masă;Training profesional;Birou central",Construcții:"Echipament de protecție;Salariu de 2 ori pe lună;Transport la șantier;Contract oficial",Producție:"Masă gratuită;Transport corporativ;Bonus de prezență;Echipament oferit",Medicină:"Spor pentru gărzi;Training medical;Uniformă oferită;Grafic în ture",Educație:"Materiale oferite;Training pentru profesori;Grafic flexibil;Bonus la rezultate",Marketing:"Buget pentru instrumente;Program flexibil;Training;Echipă tânără"};
+`Backend Developer (Java)|Amdaris|IT|Chișinău|Normă întreagă|35000|55000|Dezvoltarea serviciilor REST;Scrierea testelor unitare;Participarea la code review|3 ani Java/Spring;SQL și Docker;Engleză B2|n
+Python Developer|Intelligent Systems|IT|Chișinău|Normă întreagă|30000|45000|Dezvoltarea API-urilor;Automatizarea proceselor;Documentarea codului|2 ani Python;Django sau FastAPI;Git|
+DevOps Engineer|Pentalog|IT|Remote|La distanță|40000|60000|Administrarea CI/CD;Monitorizarea infrastructurii;Automatizarea cu Terraform|Linux și AWS;Kubernetes;Engleză B2|r
+UI/UX Designer|Hostmaster|IT|Chișinău|Normă întreagă|22000|34000|Proiectarea interfețelor în Figma;Cercetarea utilizatorilor;Colaborarea cu dezvoltatorii|Portofoliu;Figma;Gândire de produs|n
+Administrator de sistem|Moldtelecom|IT|Bălți|Normă întreagă|18000|26000|Administrarea serverelor;Suport tehnic pentru utilizatori;Copii de rezervă|Windows și Linux Server;Rețele TCP/IP;1 an experiență|
+Suport tehnic IT|Orange Moldova|IT|Chișinău|Normă întreagă|13000|18000|Rezolvarea solicitărilor clienților;Diagnosticarea problemelor;Completarea bazei de cunoștințe|Cunoștințe de hardware;Comunicativitate;Rusă și română|x
+Data Analyst|Moldindconbank|IT|Chișinău|Normă întreagă|26000|38000|Construirea rapoartelor;Analiza datelor clienților;Prezentarea concluziilor|SQL și Excel;Power BI;Gândire analitică|n
+Programator 1C|Alfa Soft|IT|Chișinău|Normă întreagă|20000|30000|Configurarea 1C;Dezvoltarea rapoartelor;Suportul utilizatorilor|2 ani 1C;Cunoașterea contabilității;Atenție la detalii|
+Manager vânzări B2B|Metro Cash&Carry|Vânzări|Chișinău|Normă întreagă|16000|28000|Atragerea clienților noi;Negocierea contractelor;Raportarea lunară|Experiență în vânzări;Permis B;Comunicare|n
+Casier|Linella|Vânzări|Chișinău|Normă întreagă|9000|12000|Deservirea clienților la casă;Gestionarea numerarului;Păstrarea ordinii|Studii medii;Responsabilitate;Fără experiență|x
+Vânzător produse alimentare|Fidesco|Vânzări|Bălți|Normă întreagă|8500|11000|Aranjarea mărfii;Deservirea clienților;Inventarierea|Studii medii;Amabilitate;Carte sanitară|x
+Specialist E-commerce|Skladovka.md|Vânzări|Chișinău|Normă întreagă|18000|25000|Actualizarea catalogului online;Procesarea comenzilor;Analiza vânzărilor|1 an în e-commerce;Excel;Atenție la detalii|ne
+Agent de vânzări teren|Unifun|Vânzări|Orhei|Normă întreagă|12000|20000|Vizitarea punctelor de vânzare;Încheierea contractelor;Raportarea zilnică|Permis B;Spirit de echipă;Experiența – avantaj|x
+Consultant clienți|Darwin Electronics|Vânzări|Cahul|Normă întreagă|9500|14000|Consultarea clienților;Demonstrarea produselor;Atingerea planului|Comunicativitate;Studii medii;Dorința de a învăța|x
+Bucătar|La Placinte|HoReCa|Chișinău|Normă întreagă|13000|18000|Prepararea preparatelor;Respectarea rețetelor;Curățenia bucătăriei|2 ani experiență;Carte sanitară;Rezistență fizică|
+Barista|Tucano Coffee|HoReCa|Chișinău|Normă parțială|8000|11000|Prepararea cafelei;Deservirea clienților;Lucrul la casa de marcat|Amabilitate;Instruire la locul de muncă;Disponibilitate în weekend|x
+Administrator restaurant|Andy's Pizza|HoReCa|Bălți|Normă întreagă|14000|19000|Coordonarea echipei;Controlul calității;Rezolvarea reclamațiilor|2 ani în HoReCa;Leadership;Rusă și română|
+Ospătar|Hotel Cosmos|HoReCa|Chișinău|Normă întreagă|9000|13000|Servirea oaspeților;Pregătirea meselor;Respectarea igienei|Engleză de bază;Vârsta 18+;Fără experiență|x
+Ajutor de bucătar|Vatra Neamului|HoReCa|Orhei|Normă întreagă|8500|11500|Pregătirea ingredientelor;Spălarea veselei;Ajutor pe linie|Seriozitate;Carte sanitară;Fără experiență|x
+Șofer categoria B|Glovo Moldova|Transport|Chișinău|Normă parțială|12000|18000|Livrarea comenzilor;Respectarea rutei;Comunicarea cu clienții|Permis B;Mașină proprie;Smartphone|x
+Șofer-expeditor|Cargus Moldova|Transport|Bălți|Normă întreagă|14000|20000|Livrarea coletelor;Încărcarea mărfii;Completarea documentelor|Permis B;Responsabilitate;Cunoașterea orașului|
+Șofer autobuz|Intertrans|Transport|Chișinău|Normă întreagă|15000|21000|Transport de pasageri;Verificarea tehnică a autobuzului;Respectarea orarului|Permis D;Atestat profesional;3 ani experiență|
+Dispecer logistică|Fan Courier|Transport|Chișinău|Normă întreagă|13000|18000|Planificarea rutelor;Coordonarea șoferilor;Evidența livrărilor|Experiență în logistică;Excel;Rezistență la stres|n
+Magazioner|Dita Logistics|Transport|Cahul|Normă întreagă|10000|14000|Recepția mărfii;Evidența stocurilor;Păstrarea ordinii|1C (avantaj);Atenție;Studii medii|x
+Contabil|Bemol Retail|Contabilitate|Chișinău|Normă întreagă|14000|20000|Evidența primară;Calculul salariilor;Declarații fiscale|Studii economice;1C;2 ani experiență|
+Economist|Victoriabank|Contabilitate|Chișinău|Normă întreagă|20000|28000|Analiza financiară;Bugetarea;Rapoarte pentru conducere|Studii superioare;Excel avansat;Engleză B1|n
+Casier-operator bancar|Mobiasbanca|Contabilitate|Bălți|Normă întreagă|11000|15000|Operațiuni la ghișeu;Consultarea clienților;Verificarea documentelor|Studii economice;Atenție;Fără experiență|x
+Electrician|Electrica Servicii|Construcții|Chișinău|Normă întreagă|15000|22000|Instalarea rețelelor electrice;Depanarea;Respectarea normelor de securitate|Grupa de securitate III;2 ani experiență;Seriozitate|
+Instalator sanitar|Aqua Montaj|Construcții|Chișinău|Normă întreagă|14000|21000|Montarea conductelor;Instalarea echipamentelor;Reparații|Experiență 2 ani;Unelte proprii;Responsabilitate|
+Finisor (zugrav)|Glorinal Construct|Construcții|Orhei|Normă întreagă|13000|19000|Tencuieli și vopsire;Montarea gipscartonului;Curățenia șantierului|Experiență în finisaje;Lucru în echipă;Atenție|
+Inginer proiectant|Proimobil MD|Construcții|Chișinău|Normă întreagă|22000|32000|Elaborarea proiectelor;Calcule constructive;Coordonarea cu șantierul|Studii tehnice;AutoCAD;3 ani experiență|
+Operator linie de producție|Foodberry|Producție|Chișinău|Normă întreagă|18000|23000|Operarea utilajelor;Controlul calității;Ambalarea|Fără experiență;Carte sanitară;Rezistență fizică|x
+Muncitor necalificat|Rogob|Producție|Chișinău|Normă întreagă|12000|16000|Încărcarea și descărcarea;Sortarea produselor;Ordinea la locul de muncă|Seriozitate;Fără experiență;Vârsta 18+|x
+Mecanic industrial|Moldovan Steel|Producție|Bălți|Normă întreagă|17000|25000|Întreținerea utilajelor;Reparații preventive;Documentarea lucrărilor|Studii tehnice;3 ani experiență;Citirea schemelor|
+Asistent medical|Medpark|Medicină|Chișinău|Normă întreagă|11000|16000|Acordarea îngrijirilor;Pregătirea pacienților;Completarea fișelor|Studii medicale;Carte sanitară;Empatie|
+Farmacist|Farmacia Familiei|Medicină|Bălți|Normă întreagă|13000|18000|Eliberarea medicamentelor;Consultarea clienților;Evidența stocurilor|Diplomă de farmacist;Atenție;Experiența – avantaj|
+Profesor de engleză|Prime Education|Educație|Chișinău|Normă parțială|10000|16000|Predarea lecțiilor;Pregătirea materialelor;Evaluarea elevilor|Engleză C1;Experiență în predare;Răbdare|n
+Specialist marketing digital|Darwin Group|Marketing|Chișinău|Normă întreagă|20000|30000|Gestionarea campaniilor Meta și Google;Crearea conținutului;Raportarea rezultatelor|Experiență 2 ani;Google Ads;Analitică|ne
+SMM manager|Orange Moldova|Marketing|Remote|La distanță|14000|20000|Planificarea postărilor;Comunicarea cu comunitatea;Analiza statisticilor|Portofoliu;Instagram și TikTok;Creativitate|nr
+Recepționer|Hotel Leogrand|HoReCa|Chișinău|Normă întreagă|10000|14000|Cazarea oaspeților;Rezervări;Informarea clienților|Engleză B1;Prezență plăcută;Rusă și română|x`.split("\n").forEach((l,i)=>{const a=l.split("|"),f=a[9]||"";J.push({id:7+i,t:a[0],co:a[1],c:a[2],city:a[3],s:a[4],min:+a[5],max:+a[6],resp:a[7].split(";"),req:a[8].split(";"),cond:CONDS[a[2]].split(";").concat(a[4]=="La distanță"?["Lucru de acasă"]:[]),col:COL[i%COL.length],new:/n/.test(f),exp:/x/.test(f),rem:/r/.test(f),ecom:/e/.test(f)})});
+const RIGHTS=["Contract individual de muncă înregistrat conform Codului Muncii","Concediu anual plătit de minimum 28 de zile calendaristice","Concediu medical plătit și contribuții la CNAS/CNAM","Program de lucru de maximum 40 de ore pe săptămână","Salariul achitat integral și la timp, cel puțin o dată pe lună","Instruire și echipament pentru securitatea muncii"];
+const li=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+function detail(id){const j=J.find(x=>x.id==id),d=$("#detail");
+ if(!j){location.hash="home";return}
+ d.innerHTML=`<a class="back" href="#home">← Toate anunțurile</a>
+ <div class="dh"><div class="ava" style="background:${j.col}">${j.co[0]}</div><div><h2>${j.t}</h2><div class="co">${j.co} · ${j.city} · publicat acum ${j.id%9+1} zile · cod #${1000+j.id}</div></div></div>
+ <div class="dg"><div><h4>Descriere</h4><p>${j.co} caută un/o ${j.t.toLowerCase()} pentru echipa din ${j.city}. Tip de angajare: ${j.s.toLowerCase()}.</p>
+ <h4>Obligații</h4>${li(j.resp)}<h4>Cerințe</h4>${li(j.req)}<h4>Condiții oferite</h4>${li(j.cond)}<h4>Drepturile angajatului</h4>${li(RIGHTS)}<h4>Despre companie</h4><p>${j.co} activează în Moldova în domeniul „${j.c}” și angajează pe bază de contract individual de muncă.</p></div>
+ <aside class="dside"><div class="big">${fm(j.min)} – ${fm(j.max)} lei</div><div class="co">pe lună, înainte de impozite</div><span class="tag">${j.city}</span><span class="tag">${j.s}</span><span class="tag">${j.c}</span>
+ ${ap.has(j.id)?'<p class="ap">✓ CV trimis</p>':`<button class="btn p" data-app="${j.id}">Aplică cu CV</button>`}<button class="btn g" data-fav="${j.id}">${fav(j.id)?"♥ Salvat":"♡ Salvează"}</button><button class="btn g" data-share="${j.id}">Copiază linkul</button>${j.owner&&j.owner==sess?`<button class="btn g" data-deljob="${j.id}">Șterge anunțul</button>`:""}</aside></div>`}
+function route(sc){const h=location.hash,m=h.match(/^#job-(\d+)$/),pg=m?"detail":h=="#cont"?"acct":h=="#cv"?"cvp":"";
+ if(h=="#cont"&&!U()){location.hash="home";openAuth("login","Autentifică-te ca să deschizi contul.");return}
+ document.querySelectorAll(".stories,h1,.sb,.chips,.tabs,.panel,.sec").forEach(e=>e.style.display=pg?(pg=="cvp"&&e.matches(".sb")?"":"none"):"");
+ if(!pg||pg=="cvp")$("#type").value=pg?"CV-uri":"Joburi";
+ ["detail","acct","cvp"].forEach(k=>$("#"+k).hidden=k!=pg);
+ if(pg=="detail")detail(m[1]);if(pg=="acct")account();if(pg=="cvp")cvPage();if(pg&&sc)scrollTo(0,0)}
+const cl=s=>String(s).replace(/[<>"]/g,"");
+const save=()=>store.set("rb_users",users);
+const closeAll=()=>document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));
+const nextId=()=>Math.max(...J.map(j=>j.id))+1;
+const CITIES=["Chișinău","Bălți","Cahul","Orhei","Remote"];
+const defPanel=$("#panel").innerHTML;
+J.push(...store.get("rb_jobs",[]));
+const MAILRE=/^[^\s<>"@]+@[^\s<>"@]+\.[^\s<>"@]+$/;
+const hsh=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
+const need=m=>{if(U())return true;openAuth("login",m);return false};
+const isSub=()=>/^#(job-\d+|cont|cv)$/.test(location.hash);
+
+/* --- limba RO/RU --- */
+const RU={"Intră în cont":"Войти","Cont nou":"Регистрация","Baza de CV":"База резюме","Lucru în Moldova":"Работа в Молдове","Caută":"Найти","Locuri de muncă recomandate":"Рекомендуемые вакансии","Vezi anunțul":"Смотреть вакансию","Aplică cu CV":"Откликнуться с резюме","Ieșire":"Выход","Toate anunțurile":"Все объявления","Doar noi":"Только новые","de la 20 000 lei":"от 20 000 лей","Lucru fără experiență":"Работа без опыта","La distanță":"Удалённо","Manager E-commerce":"Менеджер E-commerce","Obligații":"Обязанности","Cerințe":"Требования","Condiții oferite":"Условия","Drepturile angajatului":"Права сотрудника","Descriere":"Описание","Despre companie":"О компании","Arată mai multe anunțuri":"Показать ещё","Închide":"Закрыть","Anulează":"Отмена","Trimite CV-ul":"Отправить резюме","Contul meu":"Мой аккаунт","＋ Creează CV":"＋ Создать резюме","＋ Adaugă anunț":"＋ Добавить объявление","Joburi":"Вакансии","CV-uri":"Резюме","Toată Moldova":"Вся Молдова","🏢 În Chișinău":"🏢 В Кишинёве","☰ După rubrici":"☰ По рубрикам","🏛 După companii":"🏛 По компаниям","📍 După orașe":"📍 По городам","💼 După profesii":"💼 По профессиям","Caut de lucru ⌄":"Ищу работу ⌄","Pentru companii ⌄":"Для компаний ⌄"};
+function trans(){const ru=lang=="ru",w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(n.parentNode.tagName=="SCRIPT")continue;const t=n.nodeValue.trim();if(ru&&RU[t]){n._o=n._o||n.nodeValue;n.nodeValue=n.nodeValue.replace(t,RU[t])}else if(!ru&&n._o){n.nodeValue=n._o;n._o=null}}
+ $("#q").placeholder=ru?"Укажите работу":"Indică jobul";$("#lang").textContent=ru?"RO":"RU";document.documentElement.lang=lang}
+
+/* --- conturi --- */
+let amode="login";
+function openAuth(m,msg){amode=m;$("#amS").textContent=msg||"";$("#aerr").textContent="";authForm();$("#authm").classList.add("on")}
+function authForm(){const r=amode=="reg";$("#amT").textContent=r?"Cont nou":"Intră în cont";
+ document.querySelectorAll("#authm .rg").forEach(e=>e.style.display=r?"":"none");
+ $("#asub").textContent=r?"Creează cont":"Intră";$("#aswap").textContent=r?"Ai deja cont? Intră":"Nu ai cont? Creează cont"}
+$("#aswap").onclick=()=>{amode=amode=="reg"?"login":"reg";$("#aerr").textContent="";authForm()};
+$("#asub").onclick=()=>{const em=$("#aEm").value.trim().toLowerCase(),pw=$("#aPw").value,e=$("#aerr");e.textContent="";
+ if(!MAILRE.test(em))return e.textContent="Introdu un email valid.";
+ if(amode=="reg"){const nm=cl($("#aNm").value.trim());
+  if(nm.length<2)return e.textContent="Scrie numele tău.";
+  if(pw.length<6)return e.textContent="Parola trebuie să aibă minimum 6 caractere.";
+  if(pw!=$("#aPw2").value)return e.textContent="Parolele nu coincid.";
+  if(users[em])return e.textContent="Acest email are deja cont. Intră în cont.";
+  users[em]={name:nm,email:em,pw:hsh(pw),apps:[],saved:[],mails:[],cv:null}}
+ else if(!users[em]||users[em].pw!=hsh(pw))return e.textContent="Email sau parolă greșită.";
+ sess=em;save();store.set("rb_sess",sess);closeAll();$("#aPw").value=$("#aPw2").value="";authUI();render();toast("Bun venit, "+users[em].name+"!")};
+function authUI(){const u=U();$("#auth").innerHTML=u?`<button class="pill" data-act="acct">👤 ${u.name}</button><button class="pill" data-act="logout">Ieșire</button>`:'<button class="pill" data-act="login">Intră în cont</button><button class="pill r" data-act="reg">Cont nou</button>';upd();trans()}
+
+/* --- formular generic --- */
+function form(title,fields,ok,cb,init,note){init=init||{};$("#fT").textContent=title;$("#fN").innerHTML=note||"";
+ $("#fB").innerHTML=fields.map(f=>`<label for="f_${f.id}">${f.l}</label>`+(f.t=="area"?`<textarea id="f_${f.id}" rows="3"></textarea>`:f.t=="sel"?`<select id="f_${f.id}">${f.o.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input id="f_${f.id}" type="${f.t||"text"}" placeholder="${f.p||""}">`)).join("");
+ fields.forEach(f=>{if(init[f.id]!=null)$("#f_"+f.id).value=init[f.id]});$("#fE").textContent="";$("#fOk").textContent=ok;
+ $("#fOk").onclick=()=>{const v={};fields.forEach(f=>v[f.id]=cl($("#f_"+f.id).value.trim()));const er=cb(v);if(er)$("#fE").textContent=er;else $("#fm").classList.remove("on")};
+ $("#fm").classList.add("on")}
+
+/* --- aplicare, mesaje --- */
+function push(em,m){const u=users[em];if(!u)return;m.un=true;m.time=new Date().toLocaleTimeString("ro-RO",{hour:"2-digit",minute:"2-digit"});u.mails.unshift(m);save();if(sess==em){upd();toast("Mesaj nou de la "+m.from)}}
+function upd(){const u=U(),n=u?u.mails.filter(m=>m.un).length:0;$("#badge").hidden=!n;$("#badge").textContent=n}
+$("#send").onclick=()=>{const u=U(),n=cl($("#n").value.trim()),e=$("#e").value.trim(),f=$("#cv").files[0];
+ if(!n)return $("#err").textContent="Scrie numele tău.";
+ if(!MAILRE.test(e))return $("#err").textContent="Introdu un email valid.";
+ if(!f&&!u.cv)return $("#err").textContent="Atașează CV-ul (PDF sau Word) sau creează un CV în cont.";
+ const j=cur,cv=f?cl(f.name):"CV-ul din cont";u.apps.unshift({id:j.id,t:j.t,co:j.co,date:new Date().toLocaleDateString("ro-RO"),cv});save();
+ closeAll();render();toast("Aplicare înregistrată. Se trimite un mesaj demonstrativ către Gmail.");const em=u.email;setTimeout(()=>reply(em,j,n,cv),4000+Math.random()*5000)};
+function reply(em,j,n,cv){const T=[
+{s:"Invitație la interviu – "+j.t,b:`Stimate/Stimată ${n},\n\nVă mulțumim pentru CV-ul „${cv}”. Vă invităm la interviu pentru postul ${j.t}.\n\nData: miercuri, ora 11:00\nLocația: biroul ${j.co}\n\nVă rugăm să confirmați prezența.\n\nHR ${j.co}`},
+{s:"Am primit aplicarea ta",b:`Bună ${n},\n\nAm primit aplicarea pentru ${j.t}. Revenim cu un răspuns în maximum 5 zile lucrătoare.\n\nSalariu oferit: ${fm(j.min)}–${fm(j.max)} lei.\n\nHR ${j.co}`},
+{s:"Documente suplimentare",b:`Stimate/Stimată ${n},\n\nPentru ${j.t} vă rugăm să trimiteți:\n- 2 recomandări\n- copia diplomei\n- salariul dorit\n\n${j.co}`},
+{s:"Ofertă preliminară – "+j.t,b:`Bună ${n},\n\nÎți propunem ${fm(Math.round((j.min+j.max)/2))} lei lunar, ${j.s.toLowerCase()}, cu start luna viitoare. Dacă ești interesat/ă, răspunde la acest mesaj.\n\n${j.co}`},
+{s:"Răspuns la candidatura ta",b:`Stimate/Stimată ${n},\n\nDin păcate am ales alt candidat pentru ${j.t}, dar vă păstrăm CV-ul pentru viitoare posturi.\n\nSucces!\nHR ${j.co}`}];
+ const chosen=T[Math.floor(Math.random()*T.length)];
+ const m={s:"[SIMULARE] "+chosen.s,b:"MESAJ DEMONSTRATIV – NU ESTE UN RĂSPUNS DE LA UN ANGAJATOR REAL.\n\n"+chosen.b};
+ push(em,{from:"Angajator demonstrativ · "+j.co,s:m.s,b:m.b});
+ sendDemoEmail({to:"redrudtrud@gmail.com",name:n,company:j.co,job:j.t,subject:m.s,message:m.b});
+}
+
+/* Conectare Gmail prin EmailJS. Completeaza valorile din EmailJS dupa crearea contului. */
+const EMAILJS_CONFIG={publicKey:"INTRODU_PUBLIC_KEY",serviceId:"INTRODU_SERVICE_ID",templateId:"INTRODU_TEMPLATE_ID",recipient:"redrudtrud@gmail.com"};
+function sendDemoEmail(data){
+ const ready=Object.values(EMAILJS_CONFIG).every(v=>v&&!v.startsWith("INTRODU_"));
+ if(!ready||!window.emailjs){console.info("EmailJS nu este configurat. Mesajul rămâne disponibil în inbox-ul demonstrativ al site-ului.");return;}
+ emailjs.init({publicKey:EMAILJS_CONFIG.publicKey});
+ emailjs.send(EMAILJS_CONFIG.serviceId,EMAILJS_CONFIG.templateId,{
+  to_email:EMAILJS_CONFIG.recipient,to_name:data.name,company_name:data.company,job_title:data.job,
+  email_subject:data.subject,message:data.message,reply_to:EMAILJS_CONFIG.recipient
+ }).then(()=>toast("Mesajul demonstrativ a fost trimis în Gmail."))
+ .catch(err=>{console.error("EmailJS error:",err);toast("Nu s-a putut trimite emailul. Verifică setările EmailJS.")});
+}
+function inboxList(){const u=U();$("#mails").innerHTML=u.mails.length?u.mails.map((m,i)=>`<div class="mail ${m.un?"un":""}" data-i="${i}"><strong>${m.s}</strong><div class="m">${m.from} · ${m.time}</div><div class="read" hidden>${m.b}</div></div>`).join(""):'<p class="co">Nu ai mesaje. Aplică la un job și răspunsul apare aici.</p>'}
+$("#mailBtn").onclick=()=>{if(!need("Autentifică-te ca să vezi mesajele."))return;$("#inEm").textContent="Către: "+U().email;inboxList();$("#inbox").classList.add("on")};
+$("#mails").addEventListener("click",e=>{const d=e.target.closest(".mail");if(!d)return;const m=U().mails[d.dataset.i];m.un=false;d.classList.remove("un");d.querySelector(".read").hidden=false;save();upd()});
+$("#clr").onclick=()=>{U().mails=[];save();inboxList();upd()};
+
+/* --- anunțuri, CV, povești --- */
+function postJob(){if(!need("Autentifică-te ca să adaugi un anunț."))return;
+ form("Adaugă anunț",[{id:"t",l:"Funcția"},{id:"co",l:"Compania"},{id:"c",l:"Domeniul",t:"sel",o:Object.keys(CONDS)},{id:"city",l:"Orașul",t:"sel",o:CITIES},{id:"s",l:"Tip de angajare",t:"sel",o:["Normă întreagă","Normă parțială","La distanță"]},{id:"min",l:"Salariu de la (lei)",t:"number"},{id:"max",l:"Salariu până la (lei)",t:"number"},{id:"resp",l:"Obligații (separate prin ;)",t:"area"},{id:"req",l:"Cerințe (separate prin ;)",t:"area"}],"Publică anunțul",v=>{
+  const mn=+v.min,mx=+v.max,sp=x=>x.split(";").map(y=>y.trim()).filter(Boolean);
+  if(v.t.length<3||v.co.length<2)return "Completează funcția și compania.";
+  if(!(mn>0)||!(mx>=mn))return "Salariul trebuie să fie număr, iar maximul ≥ minimul.";
+  if(!sp(v.resp).length||!sp(v.req).length)return "Scrie cel puțin o obligație și o cerință.";
+  const id=nextId();J.unshift({id,t:v.t,co:v.co,c:v.c,city:v.city,s:v.s,min:mn,max:mx,resp:sp(v.resp),req:sp(v.req),cond:CONDS[v.c].split(";"),col:COL[id%COL.length],new:true,owner:sess});
+  store.set("rb_jobs",J.filter(x=>x.owner));toast("Anunț publicat.");location.hash="job-"+id})}
+function delJob(id){const i=J.findIndex(j=>j.id==id);if(i<0)return;J.splice(i,1);store.set("rb_jobs",J.filter(x=>x.owner));toast("Anunț șters.");location.hash=="#cont"?account():location.hash="home"}
+function mkCv(){if(!need("Autentifică-te ca să creezi un CV."))return;const c=U().cv||{};
+ form(c.prof?"Editează CV-ul":"Creează CV",[{id:"prof",l:"Profesia dorită"},{id:"city",l:"Orașul",t:"sel",o:CITIES},{id:"exp",l:"Experiență (ex. 3 ani)"},{id:"sal",l:"Salariu dorit (lei)",t:"number"},{id:"sk",l:"Abilități (prin virgulă)"},{id:"about",l:"Despre mine",t:"area"}],"Salvează CV-ul",v=>{
+  if(v.prof.length<3)return "Scrie profesia dorită.";if(!(+v.sal>0))return "Indică salariul dorit.";
+  U().cv={prof:v.prof,city:v.city,exp:v.exp||"fără experiență",sal:+v.sal,sk:v.sk,about:v.about};save();toast("CV salvat.");
+  if(location.hash=="#cont")account();else if(location.hash=="#cv")route(false)},c)}
+function toggleFav(id){if(!need("Autentifică-te ca să salvezi anunțuri."))return;const s=U().saved,i=s.indexOf(id);i<0?s.push(id):s.splice(i,1);save();toast(i<0?"Anunț salvat.":"Anunț eliminat din salvate.");location.hash=="#cont"?account():render()}
+const GR=["linear-gradient(160deg,#9b8f86,#4c4a4a)","linear-gradient(160deg,#c89b7b,#3a2b25)","linear-gradient(160deg,#6f7f96,#1e2430)","linear-gradient(160deg,#8aa0b8,#2a3038)","linear-gradient(160deg,#7a9e8a,#24352c)"];
+const ST0=[{t:"Lucru la ALKOPORT 17000 lei fără experiență",q:"Magazioner"},{t:"Lucrători la producere 20 000 - 25 000 lei",q:"Producție"},{t:"Șef producere foodberry",q:"Foodberry"},{t:"Curier cu mașină personală de la 15 000 lei",q:"Șofer"}];
+const allSt=()=>ST0.concat(store.get("rb_stories",[]));
+function stories(){$("#stories").innerHTML='<button class="st add" data-act="addstory">Adaugă<br>JobStories<span>+</span></button>'+allSt().map((s,i)=>`<button class="st" data-story="${i}"><div style="background:${GR[i%GR.length]}"><b>${s.t}</b><em>Lucrumd</em></div></button>`).join("");trans()}
+function addStory(){if(!need("Autentifică-te ca să adaugi o poveste."))return;
+ form("Adaugă JobStories",[{id:"t",l:"Titlul poveștii",p:"ex. Căutăm vânzători, 12 000 lei"},{id:"q",l:"Cuvânt de căutare (funcție sau companie)"}],"Publică povestea",v=>{if(v.t.length<5)return "Titlul e prea scurt.";
+  const a=store.get("rb_stories",[]);a.push({t:v.t,q:v.q||v.t});store.set("rb_stories",a);stories();toast("Povestea a fost adăugată.")})}
+function viewStory(i){const s=allSt()[i];form(s.t,[],"Caută joburi",()=>{$("#q").value=s.q;$("#type").value="Joburi";go()},{},"<p>Poveste JobStories. Apasă butonul ca să vezi anunțurile legate de ea.</p>")}
+const CV0=`Ion Vasilache|Programator JavaScript|Chișinău|3 ani|25000|React, Node.js, SQL
+Maria Cebotari|Contabil|Bălți|5 ani|18000|1C, Excel, raportare fiscală
+Andrei Rusu|Șofer categoria C+E|Orhei|8 ani|24000|Rute internaționale, CMR
+Elena Popa|Vânzător-consultant|Chișinău|2 ani|11000|Comunicare, casă de marcat
+Vlad Munteanu|Electrician|Cahul|4 ani|17000|Rețele electrice, grupa III
+Cristina Lungu|Designer UI/UX|Remote|3 ani|28000|Figma, prototipare
+Dumitru Ceban|Bucătar|Chișinău|6 ani|15000|Bucătărie europeană
+Ana Gîrlea|Manager marketing|Chișinău|4 ani|22000|Google Ads, SMM
+Sergiu Moraru|Operator call center|Remote|1 an|12000|Rusă, română, CRM
+Natalia Rotaru|Asistent medical|Bălți|7 ani|14000|Îngrijire, urgențe`.split("\n").map(l=>{const a=l.split("|");return{n:a[0],p:a[1],city:a[2],exp:a[3],sal:+a[4],sk:a[5]}});
+function cvPage(){const q=$("#q").value.toLowerCase(),city=$("#city").value;
+ const all=CV0.concat(Object.values(users).filter(u=>u.cv).map(u=>({n:u.name,p:u.cv.prof,city:u.cv.city,exp:u.cv.exp,sal:u.cv.sal,sk:u.cv.sk,own:u.email==sess}))).filter(c=>(!q||(c.n+c.p+c.sk).toLowerCase().includes(q))&&(!city||c.city==city));
+ $("#cvp").innerHTML=`<a class="back" href="#home">← Pagina principală</a><h2 style="margin:14px 0 4px">Baza de CV</h2><p class="cnt">${all.length} CV-uri găsite</p>`+(all.map(c=>`<div class="job"><div class="row"><div class="ava" style="background:#475569">${c.n[0]}</div><div class="info"><h3>${c.n}</h3><div class="co">${c.p} · ${c.city} · experiență ${c.exp}</div><span class="tag">${c.sk||"—"}</span></div><div class="sal">${fm(c.sal)} lei<small>salariu dorit</small></div></div><div class="acts">${c.own?'<span class="ap">CV-ul tău</span>':`<button class="btn p" data-ctc="${c.n}" data-cp="${c.p}">Contactează</button>`}</div></div>`).join("")||'<p class="co">Niciun CV găsit.</p>');trans()}
+function contact(n,p){if(!need("Autentifică-te ca să contactezi candidatul."))return;
+ form("Scrie lui "+n,[{id:"m",l:"Mesajul tău",t:"area"}],"Trimite mesajul",v=>{if(v.m.length<5)return "Scrie un mesaj.";const em=sess;toast("Mesaj trimis către "+n+".");
+  setTimeout(()=>push(em,{from:n,s:"Răspuns: "+p,b:`Bună ziua,\n\nMulțumesc pentru mesaj. Sunt interesat/ă de propunere și pot discuta oricând în această săptămână.\n\nCu respect,\n${n}`}),4000+Math.random()*4000)},{},`<p class="co">Candidat: ${n} (${p})</p>`)}
+
+/* --- pagina contului --- */
+function account(){const u=U(),d=$("#acct");if(!u)return;
+ const L=(a,f,e)=>a.length?"<ul>"+a.map(f).join("")+"</ul>":`<p class="co">${e}</p>`;
+ const sv=u.saved.map(id=>J.find(j=>j.id==id)).filter(Boolean),mine=J.filter(j=>j.owner==u.email);
+ d.innerHTML=`<a class="back" href="#home">← Pagina principală</a><div class="dh"><div class="ava" style="background:var(--pri)">${u.name[0].toUpperCase()}</div><div><h2>Contul meu</h2><div class="co">${u.name} · ${u.email}</div></div></div>
+ <div class="dg"><div><h4>Aplicările mele (${u.apps.length})</h4>${L(u.apps,a=>`<li><a href="#job-${a.id}">${a.t}</a>, ${a.co} · ${a.date}<button class="btn g sm" data-wd="${a.id}">Retrage</button></li>`,"Nu ai trimis încă niciun CV.")}
+ <h4>Joburi salvate (${sv.length})</h4>${L(sv,j=>`<li><a href="#job-${j.id}">${j.t}</a>, ${j.co}<button class="btn g sm" data-fav="${j.id}">Elimină</button></li>`,"Apasă ♡ pe un anunț ca să-l salvezi.")}
+ <h4>Anunțurile mele (${mine.length})</h4>${L(mine,j=>`<li><a href="#job-${j.id}">${j.t}</a><button class="btn g sm" data-deljob="${j.id}">Șterge</button></li>`,"Nu ai publicat anunțuri.")}
+ <h4>CV-ul meu</h4>${u.cv?`<p>${u.cv.prof} · ${u.cv.city} · ${fm(u.cv.sal)} lei<br>${u.cv.sk}</p><button class="btn g sm" data-act="mkcv" style="margin:0">Editează</button><button class="btn g sm" data-act="delcv">Șterge CV-ul</button>`:'<p class="co">Nu ai creat un CV.</p><button class="btn p sm" data-act="mkcv" style="margin:0">Creează CV</button>'}</div>
+ <aside class="dside"><button class="btn g" data-act="name" style="margin-top:0">Schimbă numele</button><button class="btn g" data-act="pass">Schimbă parola</button><button class="btn g" data-act="logout">Ieșire</button><button class="btn g" data-act="delacc">Șterge contul</button></aside></div>`}
+
+/* --- filtre, taburi, acțiuni --- */
+function setChip(f,on){const c=document.querySelector('.chip[data-f="'+f+'"]');c.classList.toggle("on",on);on?fl.add(f):fl.delete(f)}
+function go(){LIM=12;if($("#type").value=="CV-uri"){if(location.hash=="#cv")route(false);else location.hash="cv";return}
+ if(isSub())location.hash="home";render();setTimeout(()=>document.querySelector(".sec").scrollIntoView({behavior:"smooth"}),60)}
+function tabClick(b){document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");const t=b.dataset.t,tile=(a,k)=>`<div class="logos" data-${k}="${a}">${a}</div>`;
+ $("#panel").innerHTML=t=="rub"?Object.keys(CONDS).map(c=>tile(c,"q")).join(""):t=="ora"?CITIES.map(c=>tile(c,"city")).join(""):t=="pro"?["Developer","Vânzător","Șofer","Contabil","Bucătar","Electrician","Manager","Operator","Asistent","Designer"].map(c=>tile(c,"q")).join(""):defPanel;
+ LIM=12;if(isSub())location.hash="home";else render();trans()}
+function act(n){const u=U();
+ if(n=="login"||n=="reg")openAuth(n);
+ else if(n=="logout"){sess=null;store.set("rb_sess",null);authUI();if(location.hash=="#cont")location.hash="home";else render();toast("Ai ieșit din cont.")}
+ else if(n=="acct")location.hash="cont";
+ else if(n=="all"){fl.clear();document.querySelectorAll(".chip,#tabs button").forEach(c=>c.classList.remove("on"));$("#q").value="";$("#city").value="";$("#type").value="Joburi";$("#panel").innerHTML=defPanel;go()}
+ else if(n=="chisinau"){$("#type").value="Joburi";$("#city").value="Chișinău";go()}
+ else if(n=="remote"){$("#type").value="Joburi";$("#city").value="Remote";go()}
+ else if(n=="noexp"){$("#type").value="Joburi";setChip("exp",true);go()}
+ else if(n=="saved"||n=="mine"){if(need("Autentifică-te ca să deschizi contul."))location.hash="cont"}
+ else if(n=="cvs"){$("#type").value="CV-uri";go()}
+ else if(n=="post")postJob();else if(n=="mkcv")mkCv();else if(n=="addstory")addStory();
+ else if(n=="delcv"){u.cv=null;save();account();toast("CV șters.")}
+ else if(n=="top")scrollTo({top:0,behavior:"smooth"})
+ else if(n=="lang"){lang=lang=="ru"?"ro":"ru";store.set("rb_lang",lang);trans()}
+ else if(n=="name")form("Schimbă numele",[{id:"n",l:"Numele tău"}],"Salvează",v=>{if(v.n.length<2)return "Scrie numele.";u.name=v.n;save();authUI();account()},{n:u.name});
+ else if(n=="pass")form("Schimbă parola",[{id:"o",l:"Parola actuală",t:"password"},{id:"w",l:"Parola nouă (minimum 6 caractere)",t:"password"}],"Salvează",v=>{if(hsh(v.o)!=u.pw)return "Parola actuală e greșită.";if(v.w.length<6)return "Parola nouă e prea scurtă.";u.pw=hsh(v.w);save();toast("Parola a fost schimbată.")});
+ else if(n=="delacc")form("Șterge contul",[{id:"p",l:"Introdu parola ca să confirmi",t:"password"}],"Șterge definitiv",v=>{if(hsh(v.p)!=u.pw)return "Parolă greșită.";const em=u.email;for(let i=J.length-1;i>=0;i--)if(J[i].owner==em)J.splice(i,1);store.set("rb_jobs",J.filter(x=>x.owner));delete users[em];sess=null;save();store.set("rb_sess",null);authUI();location.hash="home";render();toast("Contul a fost șters.")},{},'<p class="co">Contul, aplicările și anunțurile tale vor fi șterse.</p>')}
+document.addEventListener("click",e=>{const t=e.target,g=s=>t.closest(s);
+ const dd=g("[data-dd]");document.querySelectorAll(".ddm").forEach(m=>m.classList.toggle("on",!!dd&&m.id==dd.dataset.dd&&!m.classList.contains("on")));
+ let x;if(x=g("[data-act]"))act(x.dataset.act);
+ if(x=g("[data-fav]"))toggleFav(+x.dataset.fav);
+ if(x=g("[data-share]")){const l=location.href.split("#")[0]+"#job-"+x.dataset.share;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("Link copiat."),()=>toast(l))}
+ if(x=g("[data-deljob]"))delJob(+x.dataset.deljob);
+ if(x=g("[data-wd]")){U().apps=U().apps.filter(a=>a.id!=x.dataset.wd);save();account();toast("Aplicare retrasă.")}
+ if(x=g("[data-story]"))viewStory(+x.dataset.story);
+ if(x=g("[data-ctc]"))contact(x.dataset.ctc,x.dataset.cp);
+ if(x=g("#more")){LIM+=12;render()}
+});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
+$("#lang").dataset.act="lang";
+const _r=render;render=function(){_r();$("#more").style.display=TOT>LIM?"":"none";upd();route(false);trans()};
+authUI();stories();
+
+addEventListener("hashchange",()=>{if(isSub())route(true);else{render();scrollTo(0,0)}});
+render();route(true);
+</script>
+
+<canvas id="start-it-snow" aria-hidden="true"></canvas>
+<script id="start-it-effects">
+(() => {
+  const canvas=document.getElementById('start-it-snow');
+  if(!canvas || !canvas.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx=canvas.getContext('2d'); let w=0,h=0,flakes=[];
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(65,Math.max(28,Math.floor(w/20)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.3,v:.25+Math.random()*.45,dx:-.12+Math.random()*.24,p:Math.random()*6.28}));}
+  function frame(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(180,205,235,.72)';for(const f of flakes){f.y+=f.v;f.x+=f.dx+Math.sin(f.p+=.008)*.1;if(f.y>h+3){f.y=-3;f.x=Math.random()*w;}if(f.x<-3)f.x=w+3;if(f.x>w+3)f.x=-3;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(frame);}
+  addEventListener('resize',resize,{passive:true});resize();frame();
+})();
+</script>
+
+<script id="start-it-interactions">
+(() => {
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const savedTheme = (() => { try { return localStorage.getItem('start-it-theme'); } catch (_) { return null; } })();
+
+  function setTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (toggle) {
+      const dark = theme === 'dark';
+      toggle.textContent = dark ? '☀️ Tema albă' : '🌙 Tema neagră';
+      toggle.setAttribute('aria-label', dark ? 'Activează tema albă' : 'Activează tema neagră');
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    try { localStorage.setItem('start-it-theme', theme); } catch (_) {}
+  }
+
+  if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme);
+  else setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  toggle?.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Butoanele primesc un mic efect de salt la fiecare apăsare.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button, .st, .chip');
+    if (!button || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    button.classList.remove('is-bouncing');
+    void button.offsetWidth;
+    button.classList.add('is-bouncing');
+    button.addEventListener('animationend', () => button.classList.remove('is-bouncing'), {once:true});
+  });
+
+  // Cardurile apar ușor la intrarea în ecran, dacă browserul suportă observarea.
+  const cards = document.querySelectorAll('.job, #start-it-extra .start-card');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.08});
+    cards.forEach(card => { card.classList.add('reveal-on-scroll'); observer.observe(card); });
+  }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+
+
+<script id="advanced-job-quizzes">
+(() => {
+  const COMMON=[["Un utilizator raportează că aplicația internă nu se deschide. Colegii o pot folosi. Ce verifici mai întâi?",["Reinstalezi aplicația pentru toți utilizatorii", "Verifici contul, drepturile, versiunea și mesajul de eroare de pe acel calculator", "Repornești serverul fără verificări"],1,"Izolarea problemei la un singur utilizator indică verificarea stației, contului și permisiunilor."],["Un PC primește adresa 169.254.x.x. Ce ipoteză verifici prioritar?",["Nu a primit configurația DHCP", "Are obligatoriu un virus", "Monitorul nu este conectat"],0,"Adresa APIPA apare frecvent când clientul nu primește răspuns DHCP."],["După modificarea unei setări, serviciul nu mai pornește. Ce abordare este cea mai sigură?",["Schimbi simultan mai multe setări", "Revii la ultima configurație cunoscută și verifici logurile", "Ștergi logurile și repornești repetat"],1,"Rollback controlat și analiza logurilor reduc riscul și ajută la identificarea cauzei."],["Un utilizator trimite o captură cu date personale într-un tichet public. Ce faci?",["O distribui echipei întregi", "Limitezi expunerea, muți/elimini atașamentul conform procedurii și informezi responsabilul", "Păstrezi imaginea în desktopul personal"],1,"Datele trebuie protejate și accesul limitat conform procedurilor interne."],["Ai trei solicitări: o imprimantă individuală, un serviciu comun indisponibil și o cerere de instalare fără urgență. Ce prioritizezi?",["Serviciul comun indisponibil, după impact și urgență", "Instalarea, fiind cea mai simplă", "Imprimanta indiferent de impact"],0,"Prioritizarea se bazează pe impact, urgență și numărul utilizatorilor afectați."],["Ce informație este cea mai utilă pentru reproducerea unei erori?",["„Nu funcționează”", "Pașii exacți, ora, mediul, mesajul și rezultatul așteptat", "Doar numele utilizatorului"],1,"Un raport reproductibil conține pași, context și rezultat observat/așteptat."],["Un utilizator cere parola colegului pentru a termina o sarcină urgentă. Ce răspunzi?",["O comunici verbal", "Refuzi partajarea și soliciți acces delegat/autorizat", "O trimiți prin e-mail personal"],1,"Conturile sunt individuale; accesul trebuie acordat prin mecanisme autorizate."],["Un update a rezolvat problema pe un calculator de test. Ce urmează înainte de implementare generală?",["Distribuire imediată pe toate stațiile", "Validare, plan de implementare, backup/rollback și comunicare", "Dezactivarea antivirusului"],1,"Schimbările se testează și se implementează controlat, cu plan de revenire."],["În loguri observi autentificări eșuate repetate pentru un cont. Care este reacția potrivită?",["Ignori dacă utilizatorul nu a reclamat nimic", "Verifici sursa și contextul, aplici procedura de securitate și escaladezi", "Ștergi înregistrările"],1,"Evenimentele pot indica o problemă de acces și trebuie tratate conform politicii de securitate."],["Un coleg propune să dezactiveze firewall-ul ca test. Ce condiție este esențială?",["Dezactivare permanentă pentru toți", "Test limitat, autorizat, documentat și cu reactivare imediată", "Dezactivare fără a anunța utilizatorul"],1,"Orice test care reduce protecția trebuie autorizat, limitat și reversibil."],["Un utilizator spune că internetul este lent doar pe Wi-Fi, dar cablul funcționează normal. Ce compari?",["Semnalul, interferențele, banda și încărcarea punctului de acces", "Capacitatea SSD-ului", "Rezoluția monitorului"],0,"Diferența dintre conexiuni indică investigarea segmentului wireless."],["De ce verifici spațiul liber înaintea unui update major?",["Pentru că lipsa spațiului poate întrerupe instalarea și afecta sistemul", "Pentru a schimba parola BIOS", "Pentru a crește rezoluția"],0,"Instalările pot necesita spațiu temporar și suficient spațiu pentru rollback."],["Un utilizator declară că a pierdut un fișier. Care este primul lucru de clarificat?",["Când și unde a fost salvat, ce s-a întâmplat și ce copii/versionări există", "Ce culoare are folderul", "Dacă poate reinstala Windows"],0,"Trebuie stabilite locația, momentul pierderii și opțiunile de recuperare."],["Ce diferențiază o copie de rezervă verificată de una doar creată?",["A fost restaurată într-un test și integritatea a fost confirmată", "Are un nume descriptiv", "Este pe același disc cu originalul"],0,"Testul de restaurare confirmă că backupul poate fi folosit efectiv."],["Un serviciu este indisponibil după o schimbare de rețea. Ce date corelezi?",["Ora schimbării, logurile, configurația și aria impactului", "Doar modelul tastaturii", "Numărul de pictograme de pe desktop"],0,"Corelarea temporală și tehnică ajută la identificarea cauzei."],["Un coleg îți cere să instalezi un utilitar dintr-un link necunoscut. Ce verifici?",["Proveniența, semnătura/hash-ul și aprobarea software", "Doar dacă pagina arată modern", "Dacă fișierul are o pictogramă"],0,"Software-ul trebuie obținut din surse aprobate și verificat."],["Ai rezolvat incidentul, dar nu ai actualizat tichetul. Ce lipsește?",["Documentarea cauzei, acțiunilor, rezultatului și confirmării utilizatorului", "O glumă pentru colegi", "Ștergerea istoricului"],0,"Documentarea permite audit, continuitate și rezolvări mai rapide ulterior."],["Un utilizator raportează aceeași eroare după două remedieri. Ce faci?",["Repeți identic pașii fără să verifici", "Revizuiești ipoteza, cauzele posibile și dovezile colectate", "Închizi tichetul"],1,"Reapariția indică faptul că remedierea poate fi temporară sau cauza reală nu a fost izolată."],["Ce înseamnă principiul privilegiului minim?",["Fiecare primește accesul necesar strict pentru sarcină", "Toți utilizatorii sunt administratori", "Parolele sunt comune"],0,"Accesul minim reduce impactul erorilor și compromiterilor."],["Într-un incident major, de ce e important un jurnal cronologic?",["Permite reconstruirea evenimentelor, deciziilor și intervențiilor", "Înlocuiește comunicarea cu utilizatorii", "Face rețeaua mai rapidă"],0,"Cronologia ajută la coordonare, analiză post-incident și raportare."]];
+  const ROLE_BANKS={
+"Operator suport tehnic IT":[["Un utilizator poate deschide site-uri, dar nu aplicația internă. DNS-ul este rezolvat corect. Ce verifici în continuare?",["Disponibilitatea serviciului și portul/proxy-ul cerut de aplicație", "Înlocuiești monitorul", "Formatezi calculatorul"],0,"Verificarea serviciului, portului și proxy-ului restrânge cauza fără intervenții distructive."],["Utilizatorul primește „Access denied” la un folder de echipă. Ce verifici?",["Apartenența la grupul corect și permisiunile moștenite", "Viteza ventilatorului", "Versiunea browserului"],0,"Accesul la resurse partajate depinde de identitate și ACL/grupuri."],["Un laptop se deconectează doar când intră în sleep. Ce investighezi?",["Setările de alimentare și driverul adaptorului de rețea", "Tastatura", "Licența Office"],0,"Sleep poate opri adaptorul sau activa setări de economisire."],["Cum eviți să pierzi informații când preiei un apel tehnic?",["Confirmi simptomele, impactul, dispozitivul și pașii deja încercați", "Întrerupi utilizatorul și ghicești", "Ceri parola"],0,"Colectarea structurată reduce reveniri și diagnosticări greșite."],["Un utilizator nu poate imprima, dar ceilalți pot. Coada este goală. Ce verifici?",["Imprimanta implicită, driverul și conexiunea stației", "Serverul DNS public", "Frecvența RAM"],0,"Problema izolată la un utilizator cere verificări locale."],["Cum alegi dacă rezolvi singur sau escaladezi?",["Compari impactul, competența, SLA-ul și riscul intervenției", "Aștepți până expiră SLA-ul", "Escaladezi toate solicitările fără analiză"],0,"Escaladarea trebuie făcută la timp, pe baza impactului și limitelor rolului."],["Un utilizator insistă să-i dai drepturi de administrator local. Ce faci?",["Verifici justificarea și urmezi procesul de aprobare", "Activezi drepturile permanent", "Folosești contul tău pentru el"],0,"Drepturile privilegiate necesită justificare și aprobare."],["Ce verificare confirmă că o remediere a funcționat?",["Reproduci scenariul inițial și ceri confirmarea utilizatorului", "Închizi tichetul imediat după restart", "Verifici doar că PC-ul pornește"],0,"Validarea trebuie să testeze simptomul raportat."],["Ai un apel urgent în timp ce completezi un tichet. Cum păstrezi trasabilitatea?",["Notezi pe scurt datele esențiale și completezi în sistem imediat după", "Te bazezi pe memorie", "Ștergi tichetul vechi"],0,"Înregistrarea consecventă păstrează istoricul."],["Un utilizator descrie o problemă vagă. Ce întrebare ajută cel mai mult?",["„Ce acțiune exactă faci și ce mesaj apare?”", "„De ce ai stricat calculatorul?”", "„Cât costă calculatorul?”"],0,"Întrebările neutre, concrete, scot la iveală pașii reproductibili."]],
+"Tehnician service calculatoare – junior":[["Un PC se oprește sub sarcină, iar temperaturile CPU cresc rapid. Ce verifici înainte de a schimba sursa?",["Răcirea, ventilatoarele, radiatorul și fluxul de aer", "Wallpaperul", "Setările de limbă"],0,"Supraîncălzirea poate declanșa opriri de protecție."],["După instalarea RAM, PC-ul pornește, dar nu face POST. Care este prima verificare?",["Așezarea modulelor, compatibilitatea și sloturile recomandate", "Reinstalarea browserului", "Schimbarea cablului HDMI"],0,"Contactul și compatibilitatea RAM sunt verificări inițiale."],["Un HDD raportează sectoare realocate și zgomote neobișnuite. Ce prioritate ai?",["Salvezi datele importante și evaluezi înlocuirea discului", "Rulezi teste distructive repetate", "Defragmentezi imediat"],0,"Semnele de degradare cer protejarea datelor înainte de teste suplimentare."],["Ce verifici la o sursă înainte de a o considera defectă?",["Conectorii, sarcina, simptomele și testarea controlată cu o sursă compatibilă", "Doar LED-ul carcasei", "Culoarea cablurilor"],0,"Diagnosticarea trebuie să excludă conexiunile și alte componente."],["PC-ul pornește fără imagine. Cum izolezi cauza?",["Verifici monitorul/intrarea, cablul, ieșirea video și codurile POST", "Ștergi partițiile", "Schimbi mouse-ul"],0,"Se verifică traseul video și semnalele de diagnostic înainte de înlocuiri."],["De ce descarci electricitatea statică înainte de manipularea componentelor?",["ESD poate deteriora circuitele chiar fără semne vizibile", "Crește viteza procesorului", "Protejează doar carcasa"],0,"Descărcările electrostatice pot avaria componente sensibile."],["După înlocuirea SSD-ului, sistemul nu găsește boot device. Ce verifici?",["Detectarea în BIOS/UEFI, modul boot și ordinea de pornire", "Luminozitatea ecranului", "Setările imprimantei"],0,"Detectarea unității și setările UEFI/boot sunt cauze probabile."],["Un ventilator se rotește intermitent și produce vibrații. Ce faci?",["Verifici fixarea, cablul, depunerile și starea rulmentului", "Îl blochezi cu un obiect", "Îl lubrifiezi cu orice lichid"],0,"Inspecția mecanică și electrică precede înlocuirea."],["Ce test urmează după montarea unei plăci de rețea?",["Verifici detectarea, driverul, linkul și conectivitatea", "Testezi doar sunetul", "Schimbi rezoluția"],0,"Validarea acoperă recunoașterea hardware și conectivitatea."],["Cum documentezi o intervenție hardware?",["Serie/model, simptome, componente manipulate, teste și rezultat", "Doar „reparat”", "Parola utilizatorului"],0,"Documentarea clară asigură trasabilitatea service-ului."]],
+"Operator introducere și validare date":[["Importul unui fișier CSV afișează diacritice greșite. Ce verifici?",["Codarea caracterelor și delimitatorul la import", "Culoarea celulelor", "Zoom-ul monitorului"],0,"Codarea și delimitarea incorectă afectează interpretarea datelor."],["Într-un tabel există ID-uri duplicate. Cum procedezi?",["Verifici regula de unicitate și sursa înainte de corectare", "Ștergi toate rândurile duplicate automat", "Schimbi ID-urile aleatoriu"],0,"Duplicatele se tratează în funcție de regulile și sursa datelor."],["O coloană cu date calendaristice conține valori mixte. Ce verifici?",["Formatul regional, tipul celulei și formatul sursei", "Fontul", "Lățimea monitorului"],0,"Datele pot fi interpretate diferit în funcție de locale și tip."],["Cum identifici valori aberante într-o listă numerică?",["Aplici reguli de validare și compari cu intervalele/sursa autorizată", "Ștergi valorile mari", "Rotunjești totul"],0,"Validarea trebuie bazată pe reguli de business, nu pe presupuneri."],["Ce risc apare la sortarea unei singure coloane dintr-un tabel?",["Rândurile se pot decupla și datele se asociază greșit", "Fișierul devine automat criptat", "Se mărește memoria RAM"],0,"Sortarea trebuie aplicată întregului set de date."],["Ai de introdus 500 de înregistrări. Ce metodă reduce erorile?",["Import controlat, validări, eșantion de verificare și reconciliere", "Copiere manuală fără verificare", "Dezactivarea salvării"],0,"Automatizarea controlată și verificarea eșantionului reduc erorile."],["Cum tratezi câmpurile obligatorii lipsă?",["Le marchezi pentru clarificare conform regulii, fără să inventezi valori", "Completezi cu date ghicite", "Pui zero peste tot"],0,"Valorile lipsă trebuie gestionate prin reguli explicite."],["Ce formulă numără celulele necompletate într-un interval Excel?",["COUNTBLANK", "SUM", "CONCAT"],0,"COUNTBLANK numără celulele goale."],["Înainte de a trimite un export, ce verifici?",["Destinatarii, câmpurile necesare, datele sensibile și formatul", "Doar numele fișierului", "Dacă fișierul are multe culori"],0,"Exportul trebuie minimizat și transmis numai destinatarilor autorizați."],["O formulă returnează #N/A. Ce verifici?",["Cheia de căutare, tipurile de date și existența potrivirii", "Temperatura procesorului", "Conexiunea imprimantei"],0,"Erorile de căutare apar frecvent din chei absente sau tipuri incompatibile."]],
+"Help Desk / Service Desk – nivel 1":[["Un incident nou este similar cu unul rezolvat anterior. Ce faci?",["Cauți incidentul cunoscut și verifici dacă simptomele și mediul coincid", "Copiezi soluția fără validare", "Închizi automat tichetul"],0,"Baza de cunoștințe ajută, dar soluția trebuie potrivită contextului."],["Cum clasifici o solicitare care blochează activitatea întregului departament?",["După impact și urgență, conform matricei de prioritate", "După ordinea alfabetică a numelui", "După cine a sunat primul indiferent de impact"],0,"Prioritatea rezultă din impact și urgență."],["Un utilizator redeschide tichetul după închidere. Ce verifici?",["Dacă simptomul persistă și dacă criteriul de rezolvare a fost îndeplinit", "Îl închizi fără să citești", "Ștergi comentariile"],0,"Redeschiderea cere verificarea rezultatului și a criteriilor de acceptare."],["Ce informație nu trebuie cerută niciodată într-un tichet obișnuit?",["Parola contului utilizatorului", "Versiunea sistemului", "Textul erorii"],0,"Parolele nu se solicită și nu se stochează în tichete."],["Ai o solicitare în afara domeniului echipei L1. Cum o transferi corect?",["Atașezi diagnosticul, impactul, pașii și direcționezi către echipa responsabilă", "O trimiți fără context", "O lași în coada ta"],0,"Transferul cu context reduce timpul de preluare."],["Ce indicator descrie proporția tichetelor rezolvate la primul contact?",["First Contact Resolution", "CPU utilization", "Packet loss"],0,"FCR măsoară rezolvarea la primul contact."],["Un utilizator este frustrat și ridică tonul. Ce abordare este eficientă?",["Rămâi calm, recunoști impactul și conduci discuția prin întrebări concrete", "Răspunzi agresiv", "Promiți ceva ce nu poți controla"],0,"Empatia și claritatea mențin colaborarea."],["De ce nu este suficient să setezi un tichet ca „rezolvat” după o soluție propusă?",["Trebuie confirmat rezultatul și documentat ce s-a schimbat", "Pentru că statusurile nu contează", "Pentru a păstra toate tichetele deschise"],0,"Rezolvarea se confirmă prin rezultat observabil."],["Ce faci dacă SLA-ul riscă să fie depășit?",["Alertezi conform procedurii și comunici blocajul/estimarea", "Modifici ora de creare", "Aștepți să expire"],0,"Escaladarea timpurie permite realocare și comunicare."],["Cum previi tichetele duplicate?",["Cauți după simptom, utilizator, serviciu și interval înainte de creare", "Nu înregistrezi solicitări", "Ștergi toate tichetele vechi"],0,"Corelarea solicitărilor poate evita efortul duplicat."]],
+"Asistent instalare software":[["Instalatorul cere dezactivarea protecției endpoint. Ce faci?",["Oprești instalarea și verifici cu IT/security procedura aprobată", "Dezactivezi protecția fără aprobare", "Rulezi instalatorul ca administrator personal"],0,"O cerere neobișnuită de dezactivare a protecției trebuie verificată."],["Două aplicații necesită versiuni incompatibile ale aceleiași biblioteci. Ce evaluezi?",["Compatibilitatea, dependențele și posibilitatea izolării/versiunilor suportate", "Ștergi una fără consultare", "Instalezi ambele peste aceeași cale"],0,"Dependențele trebuie gestionate pentru a evita conflictele."],["După instalare, aplicația pornește doar cu drepturi de administrator. Ce investighezi?",["Permisiunile folderelor/registrului și cerințele aplicației", "Schimbi parola utilizatorului", "Dezactivezi UAC permanent"],0,"Trebuie identificată dependența de privilegii, nu eliminată protecția."],["Cum verifici integritatea unui pachet primit?",["Compari semnătura digitală/hash-ul cu sursa de încredere", "Te bazezi pe numele fișierului", "Verifici doar dimensiunea"],0,"Semnătura/hash-ul poate confirma proveniența și integritatea."],["O instalare eșuează la 80%. Ce colectezi?",["Codul de eroare, logurile, spațiul, permisiunile și condițiile de sistem", "Doar numărul de serie al monitorului", "Wallpaperul"],0,"Aceste date indică etapa și cauza probabilă a eșecului."],["De ce testezi dezinstalarea sau rollback-ul într-un mediu de test?",["Pentru a confirma că revenirea nu lasă servicii/fișiere critice într-o stare inconsistentă", "Pentru a șterge toate datele", "Pentru a mări viteza CPU"],0,"Rollback-ul trebuie să fie previzibil și sigur."],["Un utilizator are nevoie de software licențiat. Ce verifici?",["Dreptul de utilizare, alocarea licenței și aprobarea", "Doar dacă îl poate descărca", "Dacă un coleg îl are instalat"],0,"Licențierea și aprobarea sunt parte din instalare."],["Instalarea modifică extensiile implicite pentru toate fișierele. Ce verifici?",["Opțiunile de asociere și efectul asupra profilului utilizatorului", "Setările BIOS", "Tensiunea sursei"],0,"Asocierile pot fi configurate în instalator sau la nivel de profil."],["Ce alegi pentru instalări repetate pe mai multe stații?",["Pachet standardizat și procedură/script aprobat, testat înainte", "Pași diferiți de fiecare dată", "Copierea folderului Program Files"],0,"Standardizarea reduce variațiile și erorile."],["După instalare, ce elemente documentezi?",["Versiunea, sursa, licența, setările și rezultatul testării", "Doar data nașterii utilizatorului", "Parola administratorului"],0,"Documentarea asigură suport ulterior și conformitate."]],
+"Asistent administrare rețea":[["Un client are IP valid și gateway accesibil, dar nu rezolvă nume DNS. Ce testezi?",["Rezoluția DNS, serverele configurate și interogarea către DNS", "Cablul monitorului", "Spațiul pe SSD"],0,"Gateway funcțional și DNS eșuat indică investigația rezolvării numelor."],["Două dispozitive au aceeași adresă IP statică. Ce simptom este probabil?",["Conectivitate intermitentă/conflict de adresă", "Viteză CPU redusă", "Imprimare color"],0,"IP duplicat poate cauza întreruperi și ARP inconsistent."],["Un switch are portul în VLAN greșit. Ce efect poate apărea?",["Dispozitivul ajunge în segmentul logic nepotrivit și pierde acces la resurse", "Crește rezoluția ecranului", "Se schimbă fusul orar"],0,"VLAN-ul determină segmentarea logică a rețelei."],["Ce diferențiază un port access de unul trunk?",["Access transportă de regulă un VLAN; trunk transportă mai multe VLAN-uri etichetate", "Access este pentru internet, trunk pentru imprimare", "Nu există diferență"],0,"Porturile au roluri diferite în segmentarea VLAN."],["Ping către gateway funcționează, dar către internet nu. Ce verifici?",["Rutarea/NAT-ul și conectivitatea uplink după gateway", "Driverul audio", "Setările de limbă"],0,"Problema poate fi pe traseul de ieșire sau traducerea adreselor."],["De ce documentezi modificările de port/VLAN?",["Pentru trasabilitate, depanare și evitarea configurărilor contradictorii", "Pentru a crește lățimea de bandă", "Pentru a elimina parolele"],0,"Documentarea ajută echipa să înțeleagă topologia și schimbările."],["Ce comandă este utilă pentru afișarea rutei către destinație pe Windows?",["tracert", "format", "taskkill"],0,"tracert arată hop-urile de pe traseu."],["Un cablu are link, dar erori CRC cresc. Ce verifici?",["Cablul, conectorii, interferențele și portul", "Setările de font", "Bateria mouse-ului"],0,"Erorile fizice pot proveni din cablu, conector sau port."],["De ce rezervi adrese DHCP pentru anumite echipamente?",["Pentru a păstra o adresă predictibilă gestionată central", "Pentru a ascunde dispozitivul", "Pentru a dezactiva DNS"],0,"Rezervarea leagă MAC-ul de o adresă administrată de DHCP."],["Înainte de a schimba configurația routerului, ce pregătești?",["Backup de configurație, autorizare și plan de revenire", "Doar o captură de ecran cu desktopul", "Resetare la setările din fabrică"],0,"Backup-ul și rollback-ul reduc riscul de indisponibilitate."]],
+"Operator monitorizare echipamente":[["Un senzor raportează temperatură ridicată, dar valoarea revine imediat la normal. Ce faci?",["Verifici istoricul, pragul, repetabilitatea și senzorul înainte de concluzie", "Ștergi alerta", "Oprești toate echipamentele"],0,"Corelarea trendului și validarea senzorului separă incidentul real de fluctuație."],["Mai multe alerte apar simultan pe echipamente conectate la același switch. Ce ipoteză investighezi?",["O cauză comună de rețea/alimentare, nu doar defecțiuni independente", "Defectarea simultană a tuturor monitoarelor", "Eroare de tastatură"],0,"Alertele corelate pot indica o cauză comună."],["Ce înseamnă un prag de alertare prea sensibil?",["Generează alarme false și oboseală operațională", "Previne orice incident", "Mărește automat disponibilitatea"],0,"Pragurile trebuie calibrate pe comportamentul normal și impact."],["Un echipament nu mai trimite date, dar pare pornit. Ce verifici?",["Ultima telemetrie, conectivitatea, serviciul agentului și alimentarea", "Culoarea carcasei", "Contul de social media"],0,"Lipsa datelor poate fi o problemă de monitorizare sau conectivitate."],["Cum tratezi o alertă critică în afara programului?",["Urmezi rotația și procedura de escaladare cu informații complete", "Aștepți următoarea zi fără notificare", "Dezactivezi notificările"],0,"Incidentele critice urmează fluxul de escaladare definit."],["Ce este un fals pozitiv?",["Alertă fără condiția reală de incident", "Un incident ignorat", "Un backup reușit"],0,"Falsul pozitiv semnalează o condiție care nu este incidentul presupus."],["De ce corelezi alertele cu mentenanța planificată?",["Pentru a evita interpretarea activităților aprobate drept incidente neașteptate", "Pentru a șterge istoricul", "Pentru a schimba parole"],0,"Mentenanța poate explica întreruperi și valori atipice."],["Ce date sunt esențiale într-un raport de tură?",["Interval, alerte, impact, acțiuni, escaladări și stare curentă", "Doar numele operatorului", "Doar numărul de ecrane"],0,"Predarea turei trebuie să permită continuarea fără pierdere de context."],["Un indicator crește lent timp de câteva ore, fără depășirea pragului. Ce faci?",["Urmărești trendul și verifici pragurile de avertizare/capacitatea", "Ignori până la oprire", "Resetezi contorul"],0,"Tendințele pot indica degradare înainte de pragul critic."],["Cum confirmi închiderea unei alerte?",["Verifici revenirea stabilă la normal și documentezi cauza/acțiunea", "Ștergi alerta din panou", "Închizi fereastra"],0,"Închiderea necesită confirmarea stabilității, nu doar dispariția notificării."]],
+"Asistent mentenanță echipamente periferice":[["Imprimanta scoate pagini cu dungi repetate. Ce test ajută la izolarea cauzei?",["Pagina internă de test și verificarea consumabilului/ansamblului de imprimare", "Schimbarea routerului", "Reinstalarea Windows imediat"],0,"Pagina internă separă problema imprimantei de driver sau aplicație."],["Scanarea către e-mail eșuează, dar copierea funcționează. Ce verifici?",["Setările SMTP, autentificarea și conectivitatea către serverul de e-mail", "Tonerul", "Rezoluția monitorului"],0,"Funcția de scanare către e-mail depinde de configurarea rețelei și SMTP."],["Un driver universal funcționează, dar nu oferă duplex. Ce verifici?",["Modelul exact, opțiunile instalate și configurarea dispozitivului", "Cablul de alimentare al PC-ului", "Versiunea BIOS"],0,"Funcțiile depind de driverul corect și de opțiunile declarate."],["Imprimanta de rețea are adresă IP schimbată. Ce problemă poate apărea?",["Portul configurat pe stație poate indica vechea adresă", "Se șterg documentele", "Se schimbă formatul PDF"],0,"Portul TCP/IP poate rămâne legat de IP-ul anterior."],["Scanerul produce fișiere prea mari. Ce setări optimizezi?",["Rezoluția, modul color/grayscale și formatul în funcție de scop", "Volumul boxelor", "Frecvența CPU"],0,"Parametrii de scanare influențează dimensiunea și lizibilitatea."],["Un dispozitiv USB este detectat intermitent. Ce verifici?",["Cablul, portul, alimentarea și jurnalul de evenimente", "Setările DNS", "Licența Office"],0,"Problemele intermitente cer izolarea traseului fizic și a driverului."],["De ce nu cureți imprimanta cu orice solvent?",["Poți deteriora rolele, plasticul sau componentele sensibile", "Solvenții reduc dimensiunea fișierelor", "Nu există niciun risc"],0,"Se folosesc materiale și proceduri recomandate de producător."],["După schimbarea tonerului, imprimanta afișează aceeași eroare. Ce verifici?",["Așezarea consumabilului, sigiliile și compatibilitatea modelului", "Setările de limbă ale PC-ului", "Cablul monitorului"],0,"Instalarea incorectă sau consumabilul incompatibil pot menține eroarea."],["Un utilizator nu vede scanerul în aplicație, dar sistemul îl detectează. Ce verifici?",["Sursa selectată, permisiunile și interfața TWAIN/WIA", "VLAN-ul imprimantei obligatoriu", "Tastatura"],0,"Aplicația poate folosi o sursă sau interfață diferită."],["Ce verifici după o mentenanță preventivă?",["Test funcțional, contoare/consumabile și înregistrarea operației", "Doar dacă carcasa este lucioasă", "Ștergerea driverelor"],0,"Testul și evidența confirmă intervenția."]],
+"Asistent administrare conținut web":[["O pagină afișează corect pe desktop, dar depășește ecranul pe mobil. Ce verifici?",["Viewport, CSS responsive, lățimi fixe și elemente media", "DNS-ul imprimantei", "Tensiunea sursei"],0,"Overflow-ul mobil apare adesea din lățimi fixe sau reguli responsive lipsă."],["Un editor introduce text furnizat de utilizator în pagină. Ce risc trebuie prevenit?",["XSS prin escapare/sanitizare și politici de conținut", "Supraîncălzirea CPU", "Conflict DHCP"],0,"Conținutul neîncredere trebuie sanitizat pentru a evita injectarea de script."],["După comprimarea unei imagini, textul din banner devine neclar. Ce ajustezi?",["Formatul, dimensiunile și nivelul de compresie potrivit conținutului", "Culoarea cursorului", "Viteza rețelei locale"],0,"Grafica cu text poate necesita format și compresie fără pierderi excesive."],["Un link intern returnează 404 după mutarea paginii. Ce verifici?",["URL-ul, slug-ul, redirectul și referințele interne", "Fontul", "Setările de alimentare"],0,"Mutarea unei pagini necesită actualizarea linkurilor sau redirect."],["Ce atribut îmbunătățește accesibilitatea imaginilor informative?",["Textul alternativ alt", "Autoplay", "border"],0,"Textul alternativ transmite conținutul imaginii utilizatorilor care nu o pot vedea."],["Un script blochează randarea paginii. Ce abordare este potrivită?",["Analizezi dependențele și folosești defer/async când ordinea permite", "Îl duplici în head", "Ștergi toate stilurile"],0,"Încărcarea non-blocantă poate îmbunătăți randarea, cu atenție la dependențe."],["O pagină a fost actualizată, dar utilizatorii văd versiunea veche. Ce verifici?",["Cache-ul browserului/CDN și strategia de invalidare", "Tastatura utilizatorului", "Permisiunile imprimantei"],0,"Cache-ul poate servi o versiune anterioară."],["De ce folosești heading-uri în ordine logică?",["Pentru structură semantică, navigare și accesibilitate", "Pentru a mări automat imaginile", "Pentru a ascunde linkuri"],0,"Ierarhia titlurilor ajută cititoarele de ecran și organizarea documentului."],["Un formular trimite date sensibile prin URL query string. Ce problemă apare?",["Datele pot ajunge în istoric, loguri și referer", "URL-ul devine mai rapid", "Datele sunt criptate automat"],0,"Datele sensibile nu trebuie expuse în URL."],["Înainte de publicarea unui articol, ce verifici?",["Linkuri, diacritice, metadate, imagini, drepturi și previzualizare", "Doar numărul de emoji", "Doar culoarea butonului"],0,"Checklistul editorial și tehnic reduce erorile vizibile."]],
+"Asistent tehnic într-un laborator IT":[["Mai multe stații au aceeași eroare după pornire. Ce verifici?",["Imaginea standard, politica de domeniu și serviciile comune", "Mouse-ul unei singure stații", "Culoarea desktopului"],0,"Simptomul comun indică o cauză comună de configurare sau infrastructură."],["Un utilizator salvează fișiere pe desktopul unei stații partajate. Ce recomanzi?",["Locație de stocare autorizată și backup, conform politicii laboratorului", "Să folosească orice cont", "Să dezactiveze actualizările"],0,"Stațiile partajate pot fi resetate; datele trebuie păstrate în locații aprobate."],["După restaurarea imaginii de sistem, ora stației este greșită. Ce verifici?",["Sincronizarea timpului, fusul orar și serviciul de timp", "Driverul audio", "Rezoluția"],0,"Timpul corect este important pentru autentificare și loguri."],["Un laborator are nevoie de software identic pe toate stațiile. Ce metodă e potrivită?",["Imagine standardizată sau distribuire centralizată testată", "Instalare manuală diferită pe fiecare fără checklist", "Copierea profilului personal"],0,"Standardizarea asigură configurații reproductibile."],["O stație nu se autentifică în domeniu, dar contul funcționează pe alt PC. Ce verifici?",["Conectivitatea la domeniu, DNS, ora și starea computer account", "Parola Wi-Fi a telefonului", "Cablul HDMI"],0,"Autentificarea în domeniu depinde de DNS, timp și relația stației cu domeniul."],["Cum pregătești sala înaintea unei sesiuni practice?",["Testezi autentificarea, aplicațiile, rețeaua și perifericele pe un eșantion", "Verifici doar proiectorul", "Lași actualizările să ruleze în timpul orei"],0,"Testarea înainte de sesiune reduce întreruperile."],["Un elev găsește un stick USB necunoscut. Ce faci?",["Nu îl conectezi la stațiile laboratorului și urmezi procedura de securitate", "Îl deschizi pe PC-ul profesorului", "Copiezi fișierele pe server"],0,"Mediile necunoscute pot conține malware."],["Stațiile se blochează la aceeași oră. Ce corelezi?",["Taskuri programate, update-uri, backup și încărcarea rețelei", "Culoarea ecranelor", "Numărul de scaune"],0,"Corelarea temporală indică sarcini comune programate."],["Ce verifici după aplicarea unei politici pe calculatoare?",["Aplicarea efectivă, logurile și efectele asupra aplicațiilor didactice", "Doar numele politicii", "Doar wallpaperul"],0,"Politicile trebuie validate pe stații și pentru efecte secundare."],["Cum gestionezi un cont temporar pentru un curs?",["Permisiuni minime, perioadă limitată și dezactivare la final", "Parolă comună permanentă", "Drepturi de administrator pentru toți"],0,"Conturile temporare trebuie limitate și închise după utilizare."]]
+};
+  const ROLE_NAMES=Object.keys(ROLE_BANKS);
+  let activeCard=null;
+  const modal=document.createElement("div");
+  modal.className="advanced-quiz-modal";
+  modal.id="advancedQuizModal";
+  modal.hidden=true;
+  modal.innerHTML=`<div class="advanced-quiz-backdrop" data-quiz-close></div>
+    <section class="advanced-quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="advancedQuizTitle">
+      <header class="advanced-quiz-top"><div><span class="advanced-quiz-kicker">EVALUARE DE COMPETENȚE</span><h2 id="advancedQuizTitle">Test de potrivire</h2><p class="advanced-quiz-subtitle">30 de întrebări · nivel intermediar–avansat · rezultat orientativ</p></div><button type="button" class="advanced-quiz-x" aria-label="Închide testul" data-quiz-close>×</button></header>
+      <div class="advanced-quiz-progress"><span id="advancedQuizProgress"></span></div>
+      <div class="advanced-quiz-body" id="advancedQuizBody"></div>
+      <footer class="advanced-quiz-footer"><span id="advancedQuizCount">0 / 30 răspunsuri</span><button type="button" class="btn p" id="advancedQuizSubmit">Finalizează testul</button></footer>
+      <div id="advancedQuizResult" class="advanced-quiz-final" hidden></div>
+    </section>`;
+  document.body.appendChild(modal);
+
+  function roleFor(card) {
+    const title=(card.querySelector("h3")?.textContent||"").toLowerCase();
+    const mapping=[
+      [/operator suport|suport tehnic|it support/ ,0],
+      [/tehnician service|service calculatoare|hardware/ ,1],
+      [/introducere.*date|validare date|operator date/ ,2],
+      [/help.?desk|service desk|call center/ ,3],
+      [/instalare software|software deployment|administrator software/ ,4],
+      [/administrare rețea|rețea|network/ ,5],
+      [/monitorizare|monitoring|operator NOC/ ,6],
+      [/periferice|imprimant|scanner/ ,7],
+      [/conținut web|web content|administrator site/ ,8],
+      [/laborator IT|asistent laborator/ ,9]
+    ];
+    for(const [re,index] of mapping) if(re.test(title)) return index;
+    const tags=[...card.querySelectorAll(".tag")].map(x=>x.textContent.toLowerCase()).join(" ");
+    if(/vânz|sales/.test(tags)) return 0;
+    return 0;
+  }
+  function bankFor(card) {
+    const role=ROLE_NAMES[roleFor(card)];
+    return [...ROLE_BANKS[role],...COMMON].map((q,i)=>({question:q[0],answers:q[1],correct:q[2],explanation:q[3],id:i}));
+  }
+  function addStartButtons() {
+    document.querySelectorAll("#jobs .job, #start-it-extra .start-card:not(.start-study)").forEach(card=>{
+      if(card.dataset.advancedQuizAdded) return;
+      card.dataset.advancedQuizAdded="1";
+      const role=ROLE_NAMES[roleFor(card)];
+      const holder=document.createElement("div");
+      holder.className="quiz-launch-row";
+      holder.innerHTML=`<div><strong>🧠 Test de potrivire profesională</strong><small>30 de întrebări · nivel intermediar–avansat</small></div><button type="button" class="btn p quiz-launch">Începe testarea</button>`;
+      card.appendChild(holder);
+    });
+  }
+  function updateProgress() {
+    const total=30,checked=modal.querySelectorAll(".advanced-q input:checked").length;
+    modal.querySelector("#advancedQuizCount").textContent=`${checked} / ${total} răspunsuri`;
+    modal.querySelector("#advancedQuizProgress").style.width=(checked/total*100)+"%";
+  }
+  function openQuiz(card) {
+    activeCard=card;
+    const bank=bankFor(card);
+    const title=card.querySelector("h3")?.textContent?.trim()||"Post selectat";
+    modal.querySelector("#advancedQuizTitle").textContent="Test: "+title;
+    modal.querySelector("#advancedQuizBody").innerHTML=bank.map((q,i)=>`
+      <fieldset class="advanced-q" data-index="${i}">
+        <legend><span class="advanced-q-number">${String(i+1).padStart(2,"0")}</span>${q.question}</legend>
+        <div class="advanced-q-answers">${q.answers.map((a,j)=>`<label><input type="radio" name="advanced-q-${i}" value="${j}"><span>${a.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</span></label>`).join("")}</div>
+      </fieldset>`).join("");
+    modal.querySelector("#advancedQuizResult").hidden=true;
+    modal.querySelector("#advancedQuizResult").innerHTML="";
+    modal.querySelector("#advancedQuizSubmit").hidden=false;
+    modal.querySelector("#advancedQuizSubmit").disabled=false;
+    updateProgress();
+    modal.hidden=false;
+    document.body.classList.add("quiz-modal-open");
+    modal.querySelector(".advanced-quiz-dialog").scrollTop=0;
+    modal.querySelector("#advancedQuizBody").scrollTop=0;
+  }
+  function closeQuiz() {
+    modal.hidden=true;
+    document.body.classList.remove("quiz-modal-open");
+    activeCard=null;
+  }
+  document.addEventListener("click",e=>{
+    const launch=e.target.closest(".quiz-launch");
+    if(launch){openQuiz(launch.closest(".job,.start-card"));return;}
+    if(e.target.closest("[data-quiz-close]")){closeQuiz();return;}
+  });
+  modal.addEventListener("change",e=>{if(e.target.matches(".advanced-q input"))updateProgress();});
+  modal.querySelector("#advancedQuizSubmit").addEventListener("click",()=>{
+    const bank=bankFor(activeCard);
+    const unanswered=[...modal.querySelectorAll(".advanced-q")].filter(q=>!q.querySelector("input:checked"));
+    if(unanswered.length){
+      unanswered[0].scrollIntoView({behavior:"smooth",block:"center"});
+      unanswered[0].classList.add("quiz-unanswered");
+      setTimeout(()=>unanswered[0].classList.remove("quiz-unanswered"),1200);
+      modal.querySelector("#advancedQuizCount").textContent=`Mai ai ${unanswered.length} întrebări fără răspuns.`;
+      return;
+    }
+    let score=0;
+    bank.forEach((q,i)=>{
+      const field=modal.querySelector(`.advanced-q[data-index="${i}"]`);
+      const selected=Number(field.querySelector("input:checked").value);
+      const correct=selected===q.correct;
+      if(correct)score++;
+      field.classList.add(correct?"answer-correct":"answer-wrong");
+      const feedback=document.createElement("p");
+      feedback.className="advanced-answer-explanation";
+      feedback.textContent=(correct?"Corect. ":"Răspuns corect: "+q.answers[q.correct]+". ")+q.explanation;
+      field.appendChild(feedback);
+      field.querySelectorAll("input").forEach(input=>input.disabled=true);
+    });
+    const percent=Math.round(score/30*100);
+    const level=percent>=90?"Potrivire foarte bună la acest test":percent>=75?"Bază solidă pentru acest post":percent>=60?"Cunoștințe parțiale – sunt utile exerciții suplimentare":"Ai nevoie de pregătire suplimentară pentru acest tip de activitate";
+    const result=modal.querySelector("#advancedQuizResult");
+    result.innerHTML=`<strong>Rezultat: ${score} din 30 · ${percent}%</strong><span>${level}</span><p>Scorul evaluează răspunsurile la acest set de întrebări, nu prezice decizia angajatorului. Experiența practică, comunicarea și interviul contează de asemenea.</p><button type="button" class="btn g" id="advancedQuizCloseResult">Închide testul</button>`;
+    result.hidden=false;
+    modal.querySelector("#advancedQuizSubmit").hidden=true;
+    result.querySelector("#advancedQuizCloseResult").addEventListener("click",closeQuiz);
+    result.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeQuiz();});
+  addStartButtons();
+  const jobs=document.querySelector("#jobs");
+  if(jobs)new MutationObserver(addStartButtons).observe(jobs,{childList:true,subtree:true});
+})();
+</script>
+
+</body></html>
